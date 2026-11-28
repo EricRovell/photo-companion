@@ -62,6 +62,7 @@ const meta = {
 			}
 		}
 	},
+	component: RiseSetPlayground,
 	// Async providers stay inside the previews so Story runs during the initial render.
 	decorators: [
 		createJSXDecorator(Story => {

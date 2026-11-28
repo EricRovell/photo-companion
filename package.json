@@ -42,6 +42,7 @@
 		"eslint": "^10.13.0",
 		"eslint-plugin-perfectionist": "^5.12.1",
 		"eslint-plugin-solid": "^0.20.0",
+		"eslint-plugin-storybook": "^10.6.9",
 		"knip": "^6.41.0",
 		"postcss-nesting": "^14.0.3",
 		"rollup-plugin-visualizer": "^5.14.0",

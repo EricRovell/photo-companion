@@ -5,6 +5,7 @@ import { SettingsForm } from "~/features/settings";
 import { withStoryProviders } from "~/stories/story-providers";
 
 const meta = {
+	component: SettingsForm,
 	title: "Settings"
 } satisfies Meta;
 

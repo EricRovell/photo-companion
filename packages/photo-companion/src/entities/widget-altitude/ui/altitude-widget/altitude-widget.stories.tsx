@@ -117,6 +117,7 @@ const meta = {
 			}
 		}
 	},
+	component: Preview,
 	render: args => <StoryTranslations><Preview {...args} /></StoryTranslations>,
 	title: "Widgets/Altitude"
 } satisfies Meta<StoryArgs>;

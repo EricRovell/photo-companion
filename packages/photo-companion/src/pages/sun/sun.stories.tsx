@@ -7,12 +7,15 @@ import { SunSeasons } from "~/features/sun-seasons";
 import { storyDatetimeConfig, storyLocationConfig } from "~/stories/story-controls";
 import { withStoryProviders } from "~/stories/story-providers";
 
+import { PageSun } from "./index";
+
 import type { StoryDatetimeArgs, StoryEnvironmentArgs } from "~/stories/story-controls";
 
 import styles from "./sun.module.css";
 
 const meta = {
 	...storyDatetimeConfig,
+	component: PageSun,
 	parameters: {
 		layout: "fullscreen"
 	},

@@ -8,12 +8,15 @@ import { SunProvider } from "~/features/sun";
 import { storyDatetimeConfig, storyLocationConfig } from "~/stories/story-controls";
 import { withStoryProviders } from "~/stories/story-providers";
 
+import { PageMoon } from "./index";
+
 import type { StoryDatetimeArgs, StoryEnvironmentArgs } from "~/stories/story-controls";
 
 import styles from "./moon.module.css";
 
 const meta = {
 	...storyDatetimeConfig,
+	component: PageMoon,
 	parameters: {
 		layout: "fullscreen"
 	},
