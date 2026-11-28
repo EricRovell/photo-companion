@@ -8,10 +8,10 @@ The Vite plugin runs after the final HTML and bundle filenames are available. It
 
 ```mermaid
 flowchart TD
-    Build["Vite builds the app"] --> Output["Final index.html and JS/CSS bundle paths"]
-    Output --> Version["Hash the HTML and sorted paths to get the cache version"]
-    Version --> Compile["esbuild embeds the HTML, paths, and version in the worker"]
-    Compile --> Worker["Vite emits /service-worker.js"]
+	Build["Vite builds the app"] --> Output["Final index.html and JS/CSS bundle paths"]
+	Output --> Version["Hash the HTML and sorted paths to get the cache version"]
+	Version --> Compile["esbuild embeds the HTML, paths, and version in the worker"]
+	Compile --> Worker["Vite emits /service-worker.js"]
 ```
 
 When the browser installs the worker, it prepares the bundles for that version, including lazy-loaded pages and translations. It reuses valid entries already in that build's cache. The install succeeds once every required bundle is available and passes the response checks. This lets an installed build render routes the user hasn't opened yet. [Install handler](service-worker.ts)
@@ -24,22 +24,22 @@ Both paths below apply to same-origin `GET` requests. A bundle request qualifies
 
 ```mermaid
 flowchart LR
-    subgraph Pages["Page navigation"]
-        direction TB
-        FetchPage["Fetch the page"]
-        FetchPage -->|HTTP response| Live["Show the response"]
-        FetchPage -->|Fetch fails| Offline["Use the offline shell"]
-    end
+	subgraph Pages["Page navigation"]
+		direction TB
+		FetchPage["Fetch the page"]
+		FetchPage -->|HTTP response| Live["Show the response"]
+		FetchPage -->|Fetch fails| Offline["Use the offline shell"]
+	end
 
-    subgraph Assets["Build asset"]
-        direction TB
-        Cached{"Valid cached asset?"}
-        Cached -->|Yes| Hit["Serve from cache"]
-        Cached -->|Miss or cache error| FetchAsset["Fetch and return the asset"]
-        FetchAsset -.-> Write["Cache valid responses in the background"]
-    end
+	subgraph Assets["Build asset"]
+		direction TB
+		Cached{"Valid cached asset?"}
+		Cached -->|Yes| Hit["Serve from cache"]
+		Cached -->|Miss or cache error| FetchAsset["Fetch and return the asset"]
+		FetchAsset -.-> Write["Cache valid responses in the background"]
+	end
 
-    Pages ~~~ Assets
+	Pages ~~~ Assets
 ```
 
 The worker checks an asset's HTTP status, redirect flag, and content type before storing or serving it from Cache Storage. This keeps HTML out of the bundle cache, even if a server returns an HTML page with status `200` for a script URL. Cache writes during ordinary loads run in the background so the browser can use the response if storage fails. Public files such as fonts, icons, and the web app manifest use normal browser caching. [Asset handling](service-worker.ts)
@@ -52,22 +52,22 @@ On first install, the worker takes control and the page stays open. On later ins
 
 ```mermaid
 sequenceDiagram
-    participant Tab as App tab
-    participant Browser
-    participant Worker as New worker
+	participant Tab as App tab
+	participant Browser
+	participant Worker as New worker
 
-    Browser->>Worker: Install and prepare bundles
-    alt First install
-        Browser->>Worker: Activate
-        Worker->>Browser: Claim open pages
-        Browser-->>Tab: First controller takes control
-    else An older worker controls open tabs
-        Browser-->>Tab: A worker is waiting
-        Tab->>Worker: Update button sends skipWaiting
-        Browser->>Worker: Activate the update
-        Browser-->>Tab: Existing controller is replaced
-        Tab->>Tab: Reload once
-    end
+	Browser->>Worker: Install and prepare bundles
+	alt First install
+		Browser->>Worker: Activate
+		Worker->>Browser: Claim open pages
+		Browser-->>Tab: First controller takes control
+	else An older worker controls open tabs
+		Browser-->>Tab: A worker is waiting
+		Tab->>Worker: Update button sends skipWaiting
+		Browser->>Worker: Activate the update
+		Browser-->>Tab: Existing controller is replaced
+		Tab->>Tab: Reload once
+	end
 ```
 
 Activation cleans up caches with the `photo-companion-build-` prefix that were created before the active build's cache. Using the prefix and creation order preserves unrelated caches and caches that a newer installation is preparing. [Cache cleanup](service-worker.ts)

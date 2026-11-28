@@ -8,6 +8,7 @@
 	},
 	"include": [
 		"./eslint.config.js",
-		"./tooling/eslint/**/*.js"
+		"./tooling/eslint/**/*.js",
+		"./tooling/markdownlint/**/*.js"
 	]
 }

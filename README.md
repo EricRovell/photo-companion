@@ -15,7 +15,7 @@ This is a monorepo containing `Photo companion` web-application and it's support
 - `types` — common project types;
 - `ui` — core UI components and helpers;
 - [`utils`][utils] — common project utility functions;
-- [`versioned-local-storage`][package-versioned-local-storage] — browser local storage with versioning;
+- [`versioned-local-storage`][versioned-local-storage] — browser local storage with versioning;
 
 ## Developing
 
@@ -23,13 +23,13 @@ Project uses pnpm workspaces.
 
 Install `pnpm` if you don't have one:
 
-```
+```bash
 npm i pnpm -g
 ```
 
 After that install dependencies for all workspaces:
 
-```
+```bash
 pnpm i -r
 ```
 
@@ -52,7 +52,9 @@ There are several linter commands:
 - `pnpm lint:styles` — uses `stylelint` to lint styles;
 - `pnpm lint:types` — uses `tsc` to lint types;
 
-All checks can be run concurrently using `pnpm lint` command.
+Run `pnpm lint:markdown` to check Markdown or `pnpm lint:markdown:fix` to apply available fixes.
+
+`pnpm lint` runs all lint checks.
 
 ### Writing tests
 
