@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { storyDatetimeConfig, storyLocationConfig } from "~/stories/story-controls";
 import { withStoryProviders } from "~/stories/story-providers";
 
+import { PageNow } from "./index";
 import NowBridges from "./ui/now-bridges";
 import NowLights from "./ui/now-lights";
 
@@ -12,6 +13,7 @@ import styles from "./now.module.css";
 
 const meta = {
 	...storyDatetimeConfig,
+	component: PageNow,
 	title: "Now"
 } satisfies Meta<StoryDatetimeArgs>;
 

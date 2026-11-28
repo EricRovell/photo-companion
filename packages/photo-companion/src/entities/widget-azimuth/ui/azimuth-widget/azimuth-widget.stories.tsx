@@ -147,6 +147,7 @@ const meta = {
 			}
 		}
 	},
+	component: AzimuthPreview,
 	parameters: {
 		docs: {
 			description: {

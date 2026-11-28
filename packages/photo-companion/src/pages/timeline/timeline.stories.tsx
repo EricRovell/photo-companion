@@ -42,6 +42,7 @@ function ExampleTimeline(props: StoryEnvironmentArgs) {
 }
 
 const meta = {
+	component: Timeline,
 	title: "Timeline"
 } satisfies Meta;
 

@@ -8,7 +8,7 @@ import { defaults } from "./stories/fixtures";
 import type { StoryArgs } from "./stories/fixtures";
 
 const meta = {
-	args: defaults,
+	args: { ...defaults },
 	argTypes: {
 		city: {
 			control: "select",
@@ -59,6 +59,7 @@ const meta = {
 			}
 		}
 	},
+	component: LightsPlayground,
 	parameters: {
 		docs: {
 			description: {

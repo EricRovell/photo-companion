@@ -1,11 +1,14 @@
 // @ts-check
 
+import { resolve } from "node:path";
+
 import eslint from "@eslint/js";
 import stylistic from "@stylistic/eslint-plugin";
 import vitest from "@vitest/eslint-plugin";
 import tseslint from "typescript-eslint";
 import solid from "eslint-plugin-solid";
 import perfectionist from "eslint-plugin-perfectionist";
+import storybook from "eslint-plugin-storybook";
 
 import relativeImportsWithinSlices from "./tooling/eslint/fsd-relative-imports.js";
 import jsxWrapProps from "./tooling/eslint/rules/jsx-wrap-props.js";
@@ -17,6 +20,27 @@ export default tseslint.config(
 	},
 	...tseslint.configs.strictTypeChecked,
 	...tseslint.configs.stylisticTypeChecked,
+	storybook.configs["flat/recommended"],
+	{
+		files: [ "packages/photo-companion/src/**/*.stories.{ts,tsx}" ],
+		rules: {
+			"storybook/csf-component": "error",
+			"storybook/meta-inline-properties": "error",
+			"storybook/meta-satisfies-type": "error",
+			"storybook/no-stories-of": "error"
+		}
+	},
+	{
+		// The preset matches .storybook/main relative to the workspace root.
+		files: [
+			"packages/photo-companion/.storybook/main.{js,cjs,mjs,ts}"
+		],
+		rules: {
+			"storybook/no-uninstalled-addons": [ "error", {
+				packageJsonLocation: resolve(import.meta.dirname, "packages/photo-companion/package.json")
+			}]
+		}
+	},
 	{
 		ignores: [
 			"**/coverage/**",
@@ -24,6 +48,7 @@ export default tseslint.config(
 			"**/dist/*",
 			"**/node_modules/*",
 			"**/bundle-dts.js",
+			"!**/.storybook",
 			"eslint.config.js"
 		]
 	},

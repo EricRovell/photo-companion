@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "storybook-solidjs-vite";
 import { withStoryProviders } from "~/stories/story-providers";
 
 import { FormProvider } from "./height-by-shadow.context";
+import PageHeightByShadow from "./index";
 import { Error } from "./ui/error/error";
 import { Form as HeightByShadowForm } from "./ui/form/form";
 import { Output } from "./ui/output/output";
@@ -10,6 +11,7 @@ import { Output } from "./ui/output/output";
 import styles from "./height-by-shadow.module.css";
 
 const meta = {
+	component: PageHeightByShadow,
 	title: "Height by Shadow"
 } satisfies Meta;
 

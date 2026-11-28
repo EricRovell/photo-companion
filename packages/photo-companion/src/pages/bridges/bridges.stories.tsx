@@ -5,6 +5,8 @@ import { BridgesInfo, BridgesProvider, CardBridge } from "~/features/bridges-spb
 import { storyDatetimeConfig } from "~/stories/story-controls";
 import { withStoryProviders } from "~/stories/story-providers";
 
+import PageBridges from "./index";
+
 import type { StoryDatetimeArgs } from "~/stories/story-controls";
 
 import styles from "./bridges.module.css";
@@ -16,6 +18,7 @@ interface BridgeCardStoryArgs extends StoryDatetimeArgs {
 
 const meta = {
 	...storyDatetimeConfig,
+	component: PageBridges,
 	title: "Bridges"
 } satisfies Meta<StoryDatetimeArgs>;
 

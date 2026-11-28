@@ -26,6 +26,7 @@ const meta = {
 			}
 		}
 	},
+	component: MoonPhasesCalendar,
 	render: args => withStoryProviders(() => (
 		<div
 			style={{
