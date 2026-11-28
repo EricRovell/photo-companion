@@ -46,27 +46,27 @@ modules are not package subpath exports.
 
 ```ts
 import {
-  findNextLocalLunarEclipse,
-  findNextLocalSolarEclipse,
-  findSunAzimuthCrossings,
-  getMoonIllumination,
-  getMoonPosition,
-  getNextMoonPhases,
-  getSeasonEvents,
-  getSunEvents,
-  getSunPosition,
-  type Observer,
-  type UtcInterval
+	findNextLocalLunarEclipse,
+	findNextLocalSolarEclipse,
+	findSunAzimuthCrossings,
+	getMoonIllumination,
+	getMoonPosition,
+	getNextMoonPhases,
+	getSeasonEvents,
+	getSunEvents,
+	getSunPosition,
+	type Observer,
+	type UtcInterval
 } from "moon-sun-calc";
 
 const observer: Observer = {
-  latitude: 51.5,
-  longitude: -0.1,
-  elevation: 24
+	latitude: 51.5,
+	longitude: -0.1,
+	elevation: 24
 };
 const interval: UtcInterval = {
-  start: Date.parse("2025-01-01T00:00:00Z"),
-  end: Date.parse("2025-01-02T00:00:00Z")
+	start: Date.parse("2025-01-01T00:00:00Z"),
+	end: Date.parse("2025-01-02T00:00:00Z")
 };
 
 const sun = getSunPosition({ instant: Date.now(), observer });
@@ -77,22 +77,22 @@ const phases = getNextMoonPhases(Date.now(), 4);
 const seasons = getSeasonEvents(new Date().getUTCFullYear());
 
 const nextEclipse = findNextLocalSolarEclipse({
-  instant: Date.now(),
-  observer,
-  visibleOnly: true
+	instant: Date.now(),
+	observer,
+	visibleOnly: true
 });
 
 const nextLunarEclipse = findNextLocalLunarEclipse({
-  instant: Date.now(),
-  observer,
-  visibleOnly: true
+	instant: Date.now(),
+	observer,
+	visibleOnly: true
 });
 
 // There can be more than one solution in an interval.
 const azimuthSolutions = findSunAzimuthCrossings({
-  azimuth: 90,
-  interval,
-  observer
+	azimuth: 90,
+	interval,
+	observer
 });
 ```
 
@@ -139,11 +139,11 @@ Search cost grows with the supplied interval; use only the bounds you need.
 import { findMoonRiseSetIntervals } from "moon-sun-calc";
 
 const intervals = findMoonRiseSetIntervals({
-  observer,
-  interval: {
-    start: new Date("2026-10-20T00:00:00Z"),
-    end: new Date("2026-10-23T00:00:00Z")
-  }
+	observer,
+	interval: {
+		start: new Date("2026-10-20T00:00:00Z"),
+		end: new Date("2026-10-23T00:00:00Z")
+	}
 });
 // [{ rise: Date | null, set: Date | null }, ...]
 ```

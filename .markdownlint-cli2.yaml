@@ -1,0 +1,19 @@
+globs:
+  - "**/*.{md,markdown}"
+gitignore: true
+
+customRules:
+  - ./tooling/markdownlint/code-block-tab-indentation.js
+
+config:
+  no-hard-tabs:
+    code_blocks: false
+  line-length: false
+
+overrides:
+  - filter:
+      - packages/photo-companion/src/pages/about/about.*.md
+    config:
+      first-line-heading:
+        level: 2
+    combine: merge

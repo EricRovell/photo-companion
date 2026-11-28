@@ -1,32 +1,13 @@
-## Usage
+# Photo Companion
 
-```bash
-$ npm install # or pnpm install or yarn install
-```
+This workspace contains the SolidJS app for planning outdoor and cityscape photography. Its filterable timeline combines Sun and Moon events, city lighting, and St. Petersburg drawbridge schedules. The app also predicts eclipses and estimates an object's height from its shadow.
 
-### Learn more on the [Solid Website](https://solidjs.com) and come chat with us on our [Discord](https://discord.com/invite/solidjs)
+[Workspace setup and contributing](../../README.md)
 
-## Available Scripts
+## App code
 
-In the project directory, you can run:
+Pages live in `src/pages`, feature code in `src/features`, and shared UI in `src/shared/ui`.
 
-### `npm run dev`
+## Deployment and offline use
 
-Runs the app in the development mode.<br>
-Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
-
-### `npm run build`
-
-Builds the app for production to the `dist` folder.<br>
-It correctly bundles Solid in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
-
-## Deployment
-
-Learn more about deploying your application with the [documentations](https://vitejs.dev/guide/static-deploy.html)
-
-## Service worker
-
-Offline behavior, caching, and updates are documented in the [service worker README](src/features/service-worker/README.md).
+GitHub Actions deploys the app to Vercel. The service worker caches the production build so the app can open offline. [Deployment workflow](../../.github/workflows/deploy-vercel-production.yaml) · [Service worker guide](src/features/service-worker/README.md)

@@ -150,7 +150,6 @@
 - Mobile menu items use caps for better readability;
 - Update menu close button size;
 
-
 ## 2.29.2
 
 - Small optimizations;
