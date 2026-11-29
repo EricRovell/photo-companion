@@ -1,6 +1,6 @@
 import { isLatitude, isLongitude, isNonEmptyString } from "utils/validators";
 
-import { type SearchParamValue } from "~/shared/lib/use-search-params";
+import type { SearchParamValue } from "~/shared/lib/use-search-params";
 
 export function parseLatitude(value: SearchParamValue) {
 	if (!isNonEmptyString(value)) {

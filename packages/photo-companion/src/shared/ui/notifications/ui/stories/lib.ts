@@ -73,6 +73,9 @@ export const seedNotifications = ({ center, mode }: SeedNotificationsParams) => 
 		case "custom":
 			showCustomNotification(center);
 			break;
+		case "expanded":
+		case "stack":
+		case "timers":
 		default:
 			showStackNotifications(center, mode === "timers" ? NOTIFICATIONS_STORY_CONFIG.initialDuration : Infinity);
 	}

@@ -1,5 +1,6 @@
-import { type ParentProps } from "solid-js";
 import { MDXProvider } from "solid-marked";
+
+import type { ParentProps } from "solid-js";
 
 import {
 	Definition,

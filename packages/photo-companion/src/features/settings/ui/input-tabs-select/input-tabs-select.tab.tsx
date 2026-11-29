@@ -1,7 +1,8 @@
-import { type ROUTE_PRIMARY_LABEL } from "~/features/navigation";
 import { useTranslation } from "~/features/translation";
 import { Button, InputCheckbox } from "~/shared/ui";
 import { IconArrowDown, IconArrowUp } from "~/shared/ui/icons";
+
+import type { ROUTE_PRIMARY_LABEL } from "~/features/navigation";
 
 import styles from "./input-tabs-select.module.css";
 

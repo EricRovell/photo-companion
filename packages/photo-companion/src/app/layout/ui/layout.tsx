@@ -1,4 +1,4 @@
-import { type ParentProps } from "solid-js";
+import type { ParentProps } from "solid-js";
 
 import { Bulb } from "~/entities/city-lights";
 import { PageMeta } from "~/entities/page-meta";

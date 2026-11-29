@@ -23,6 +23,7 @@ export function DeviceHeadingToggle(props: Props) {
 			case "denied": return props.labels.alignDenied;
 			case "timeout": return props.labels.alignTimeout;
 			case "unavailable": return props.labels.alignUnavailable;
+			case null:
 			default: return null;
 		}
 	};

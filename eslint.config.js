@@ -16,7 +16,15 @@ import returnObjectNewline from "./tooling/eslint/rules/return-object-newline.js
 
 export default tseslint.config(
 	{
-		rules: eslint.configs.recommended.rules
+		rules: {
+			...eslint.configs.recommended.rules,
+			"array-callback-return": "error",
+			"eqeqeq": "error",
+			"no-promise-executor-return": "error",
+			"no-template-curly-in-string": "error",
+			"no-unmodified-loop-condition": "error",
+			"no-unreachable-loop": "error"
+		}
 	},
 	...tseslint.configs.strictTypeChecked,
 	...tseslint.configs.stylisticTypeChecked,
@@ -157,7 +165,11 @@ export default tseslint.config(
 			"perfectionist/sort-union-types": "error",
 			"no-self-assign": "off",
 			"no-console": [ "error", { "allow": [ "warn", "error" ] }],
+			"@typescript-eslint/consistent-type-exports": "error",
 			"@typescript-eslint/consistent-type-imports": "error",
+			"@typescript-eslint/no-import-type-side-effects": "error",
+			"@typescript-eslint/require-array-sort-compare": "error",
+			"@typescript-eslint/switch-exhaustiveness-check": "error",
 			"@typescript-eslint/no-unsafe-assignment": "off",
 			"@typescript-eslint/no-unsafe-call": "off",
 			"@typescript-eslint/no-unsafe-argument": "off",
@@ -217,7 +229,10 @@ export default tseslint.config(
 		rules: {
 			...vitest.configs.recommended.rules,
 			"vitest/consistent-each-for": "error",
+			"vitest/consistent-test-filename": "error",
 			"vitest/consistent-test-it": "error",
+			"vitest/consistent-vitest-vi": "error",
+			"vitest/hoisted-apis-on-top": "error",
 			"vitest/no-conditional-tests": "error",
 			"vitest/no-duplicate-hooks": "error",
 			"vitest/no-restricted-matchers": [ "error", {
@@ -226,6 +241,7 @@ export default tseslint.config(
 				toBeCalledTimes: "Use toHaveBeenCalledTimes().",
 				toBeCalledWith: "Use toHaveBeenCalledWith()."
 			} ],
+			"vitest/no-test-return-statement": "error",
 			"vitest/padding-around-after-each-blocks": "error",
 			"vitest/padding-around-before-each-blocks": "error",
 			"vitest/padding-around-describe-blocks": "error",
