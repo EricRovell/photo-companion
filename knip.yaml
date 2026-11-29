@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=./node_modules/knip/schema.json
+
+rules:
+  cycles: error
+
+workspaces:
+  packages/photo-companion:
+    entry:
+      # This file is passed to esbuild through a computed path in the Vite plugin.
+      - src/features/service-worker/service-worker.ts
+      - "src/**/*.stories.{ts,tsx}"
+      - ".storybook/*.{ts,tsx}"
+    project:
+      - "src/**/*.{mdx,ts,tsx}"
+      - "plugins/**/*.ts"
+      - ".storybook/*.{ts,tsx}"

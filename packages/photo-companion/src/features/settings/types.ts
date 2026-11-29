@@ -7,8 +7,9 @@ import type {
 import type { MoonEventName } from "~/entities/moon/types";
 import type { SunEventName } from "~/entities/sun/types";
 import type { ROUTE_PRIMARY_LABEL } from "~/features/navigation";
+import type { TranslationLanguage } from "~/features/translation";
 
-export type UserLang = "en" | "ru";
+export type UserLang = TranslationLanguage;
 
 /**
  * Events:

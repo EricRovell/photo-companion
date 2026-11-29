@@ -20,7 +20,7 @@ import {
 } from "utils/formatters";
 import { isNullable } from "utils/validators";
 
-import { useSettings } from "~/features/settings";
+import type { Accessor } from "solid-js";
 
 import { formatMessage } from "./lib/format-message";
 
@@ -29,11 +29,9 @@ const TRANSLATIONS = {
 	"ru": () => import("./consts/translation.ru")
 };
 
-export function createTranslationState() {
-	const { settings } = useSettings();
+export type TranslationLanguage = keyof typeof TRANSLATIONS;
 
-	const lang = () => settings.language;
-
+export function createTranslationState(lang: Accessor<TranslationLanguage>) {
 	const t = createMemo(async () => {
 		const dict = await TRANSLATIONS[lang()]();
 

@@ -13,4 +13,4 @@ export { Link, type LinkProps } from "./link/link";
 export { Loader } from "./loader/loader";
 export { Markdown } from "./markdown";
 export { PropertyList } from "./property-list";
-export { Text, type TextVariant } from "./text/text";
+export { Text } from "./text/text";

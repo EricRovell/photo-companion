@@ -1,8 +1,8 @@
 import { dynamic } from "@solidjs/web";
 import { createEffect, type ParentProps, Show } from "solid-js";
 
-import { Link as Anchor, Text, type TextVariant } from "~/shared/ui";
-
+import { Link as Anchor } from "../link/link";
+import { Text, type TextVariant } from "../text/text";
 import { useDefinition } from "./markdown.context";
 
 import type {

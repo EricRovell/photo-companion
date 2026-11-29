@@ -3,7 +3,7 @@ import { isNullable } from "utils/validators";
 
 import type { Accessor } from "solid-js";
 
-import { createTranslationState } from "./translation.state";
+import { createTranslationState, type TranslationLanguage } from "./translation.state";
 
 import type { t as tEn } from "./consts/translation.en";
 import type { t as tRu } from "./consts/translation.ru";
@@ -14,8 +14,8 @@ interface TranslationContextType extends Omit<ReturnType<typeof createTranslatio
 
 const TranslationContext = createContext<TranslationContextType>();
 
-export function TranslationProvider(props: ParentProps) {
-	const { t, ...rest } = createTranslationState();
+export function TranslationProvider(props: ParentProps<{ language: TranslationLanguage }>) {
+	const { t, ...rest } = createTranslationState(() => props.language);
 
 	return (
 		<Show when={t()}>
