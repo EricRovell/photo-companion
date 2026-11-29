@@ -8,7 +8,10 @@ import { useForm } from "../../height-by-shadow.context";
 
 import type { FormKey} from "../../height-by-shadow.context";
 
-type ErrorFieldNames = Exclude<FormKey, "latitude_direction" | "longitude_direction">
+type ErrorFieldNames = Exclude<
+	FormKey,
+	"latitude_direction" | "longitude_direction"
+>;
 
 interface Props {
 	errors?: string[];

@@ -15,8 +15,10 @@ const degrees = degreesFormatter("en");
 
 vi.mock(import("~/features/translation"));
 
-function Preview(props: { date: Date;
-moon?: boolean }) {
+function Preview(props: {
+	date: Date;
+	moon?: boolean;
+}) {
 	const entities: AltitudeEntity[] = [
 		{
 			getPosition: ({ instant }) => ({ apparentAltitude: new Date(instant).getUTCHours() - 12 }),

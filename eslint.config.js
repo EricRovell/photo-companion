@@ -187,6 +187,24 @@ export default tseslint.config(
 			"@typescript-eslint/no-unsafe-return": "off",
 			"@typescript-eslint/restrict-plus-operands": "off",
 			"@typescript-eslint/prefer-for-of": "off",
+			"@stylistic/arrow-spacing": "error",
+			"@stylistic/comma-dangle": [ "error", {
+				arrays: "never",
+				objects: "never",
+				imports: "never",
+				exports: "never"
+			}],
+			"@stylistic/indent": [ "error", "tab", { SwitchCase: 1, tabLength: 2 } ],
+			"@stylistic/keyword-spacing": "error",
+			"@stylistic/member-delimiter-style": "error",
+			"@stylistic/no-extra-semi": "error",
+			"@stylistic/no-mixed-spaces-and-tabs": "error",
+			"@stylistic/no-multiple-empty-lines": [ "error", {
+				max: 1,
+				maxBOF: 0,
+				maxEOF: 0
+			}],
+			"@stylistic/no-trailing-spaces": "error",
 			"@stylistic/object-curly-newline": [ "error", {
 				ObjectExpression: {
 					minProperties: 2,
@@ -208,17 +226,13 @@ export default tseslint.config(
 					next: "*"
 				}
 			],
+			"@stylistic/quotes": [ "error", "double" ],
+			"@stylistic/semi": [ "error", "always" ],
+			"@stylistic/space-infix-ops": "error",
+			"@stylistic/type-annotation-spacing": "error",
+			"@stylistic/type-generic-spacing": "error",
 			"format/return-object-newline": "error",
-			"comma-dangle": ["error", {
-				"arrays": "never",
-				"objects": "never",
-				"imports": "never",
-				"exports": "never"
-			}],
-			"indent": [ "error", "tab", { "SwitchCase": 1 } ],
 			"linebreak-style": 0,
-			"quotes": [ "error", "double" ],
-			"semi": [ "error", "always" ],
 			"no-var": "error",
 			"curly": "error"
 		}
@@ -267,6 +281,10 @@ export default tseslint.config(
 			}
 		},
 		rules: {
+			"@stylistic/jsx-closing-bracket-location": [ "error", "line-aligned" ],
+			"@stylistic/jsx-curly-spacing": "error",
+			"@stylistic/jsx-equals-spacing": "error",
+			"@stylistic/jsx-quotes": [ "error", "prefer-double" ],
 			"jsx/wrap-props": [ "error", { maxWidth: 65, tabWidth: 2 } ]
 		}
 	}

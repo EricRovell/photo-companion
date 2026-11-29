@@ -19,7 +19,7 @@ interface TweenedProps {
 
 export type InterpolateFn = (from: number, to: number, progress: number) => number;
 
-type CreateTweened = (target: Accessor<number>, options?: TweenedProps) => Accessor<number>
+type CreateTweened = (target: Accessor<number>, options?: TweenedProps) => Accessor<number>;
 
 export const linear: InterpolateFn = (from, to, progress) => (
 	from + (to - from) * progress

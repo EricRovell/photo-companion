@@ -1,4 +1,3 @@
-
 import { build } from "esbuild";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";

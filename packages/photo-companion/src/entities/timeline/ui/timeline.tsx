@@ -11,7 +11,7 @@ export const TimelineGroup = (props: ParentProps) => (
 	</div>
 );
 
-export const Timeline = (props: ParentProps<{ date?: Element; }>) => (
+export const Timeline = (props: ParentProps<{ date?: Element }>) => (
 	<article class={styles.timeline}>
 		<Show when={!isNullable(props.date)}>
 			<Text as="time" class={styles.datetime} numeric variant="text-m">

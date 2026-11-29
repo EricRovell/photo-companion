@@ -76,7 +76,7 @@ describe("date utilities", () => {
 			const a = new Date(2021, 0, 1, 12, 40);
 			const b = new Date(2021, 0, 1, 23, 40);
 			const c = new Date(2021, 0, 2, 2, 40);
-	
+
 			expect(isSameDay(a, b)).toBe(true);
 			expect(isSameDay(b, a)).toBe(true);
 			expect(isSameDay(a, c)).toBe(false);

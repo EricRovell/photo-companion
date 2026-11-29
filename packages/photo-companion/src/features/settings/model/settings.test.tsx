@@ -42,7 +42,6 @@ describe("settings persistence", () => {
 			city: "MOSCOW"
 		}));
 
-
 		expect(JSON.parse(localStorage.getItem("settings:4") ?? "null").city).toBe("MOSCOW");
 
 		flush();

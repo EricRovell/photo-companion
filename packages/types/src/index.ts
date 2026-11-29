@@ -23,7 +23,7 @@ export type LightsEventName =
 export interface ScheduleDataItem {
 	event: LightsEventName;
 	lights: boolean;
-	timestamp: number
+	timestamp: number;
 }
 
 export interface BridgeState {
@@ -79,7 +79,7 @@ export type LightsCity = Exclude<City, "OTHER">;
 export interface ScheduleDataItem {
 	event: LightsEventName;
 	lights: boolean;
-	timestamp: number
+	timestamp: number;
 }
 
 export interface Event<

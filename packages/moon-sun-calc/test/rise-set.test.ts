@@ -69,8 +69,12 @@ describe.each(bodies)("$name rise/set interval search", ({ find, getEvents, name
 			},
 			observer
 		});
-		const complete = cycles.find((interval): interval is { rise: Date;
-set: Date } => !!interval.rise && !!interval.set);
+
+		const complete = cycles.find((interval): interval is {
+			rise: Date;
+			set: Date;
+		} => !!interval.rise && !!interval.set);
+
 		expect(complete).toBeDefined();
 
 		if (!complete) {

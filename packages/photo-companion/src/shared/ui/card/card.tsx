@@ -15,7 +15,6 @@ interface CardOwnProps<T extends ValidComponent> {
 export type CardProps<T extends ValidComponent = "section"> = CardOwnProps<T>
 	& Omit<ComponentProps<T>, keyof CardOwnProps<T>>;
 
-
 export function Card<T extends ValidComponent = "section">(props: CardProps<T>) {
 	const rest = omit(props, "as", "children", "class");
 	const CardElement = dynamic(() => props.as ?? "section");

@@ -16,7 +16,6 @@ import { SUPPORTED_BRIDGES_NAME_SET } from ".";
 export function getBridgeEvents(date = new Date()): BridgeEvent[] {
 	const events: BridgeEvent[] = [];
 
-	// 
 	if (!isNavigationTime(date)) {
 		return events;
 	}

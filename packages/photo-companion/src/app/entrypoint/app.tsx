@@ -1,4 +1,3 @@
-
 import { Loading } from "solid-js";
 
 import { ServiceWorkerProvider } from "~/features/service-worker";

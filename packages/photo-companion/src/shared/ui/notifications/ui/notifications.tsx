@@ -21,7 +21,6 @@ export function Notifications(props: NotificationsProps) {
 		}
 	});
 
-
 	return (
 		<div ref={element => { host = element; }} />
 	);

@@ -1,4 +1,3 @@
-
 import { useTranslation } from "~/features/translation";
 import { Text } from "~/shared/ui";
 

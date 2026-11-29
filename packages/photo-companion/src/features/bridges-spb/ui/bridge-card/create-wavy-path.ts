@@ -24,7 +24,7 @@ export function createWavyPath(path: string, stepLength: number, amplitude: numb
 		// it on the side of the line designated by 'orientation' (-1 or +1).
 		// This point will be the control point of the quadratic curve forming the
 		// squiggle stepLength.
-		
+
 		// The vector from the last point to this one
 		const vector = {
 			x: pos.x - last.x,

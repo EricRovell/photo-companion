@@ -8,8 +8,8 @@ export function moonEventComponent(
 	t: Translation,
 	messageFormatter: MessageFormatter
 ): EventComponent<{
-	phase: number,
-	rotation: number
+	phase: number;
+	rotation: number;
 }> {
 	const { azimuth, fraction, phase, rotation, waxing } = event.data;
 

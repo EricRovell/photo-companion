@@ -18,12 +18,12 @@ describe("altitude curve interpolation", () => {
 			expect(points).toHaveLength(to.length);
 			expect(points[0]).toStrictEqual({
 				altitude: 10,
-				timestamp: start 
+				timestamp: start
 			});
 			expect(points[(points.length - 1) / 2].altitude).toBeCloseTo(35);
 			expect(points[points.length - 1]).toStrictEqual({
 				altitude: 60,
-				timestamp: end 
+				timestamp: end
 			});
 			expect(points.every(point => Number.isFinite(point.altitude))).toBe(true);
 		}

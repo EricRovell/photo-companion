@@ -17,13 +17,13 @@ export type EventGroupName =
 export type MoonEvent = Event<"MOON", MoonEventName, {
 	azimuth: string;
 	fraction: string;
-	phase: number,
+	phase: number;
 	rotation: number;
-	waxing: boolean,
+	waxing: boolean;
 }>;
 
 export type SunEvent = Event<"SUN", SunEventName, {
-	azimuth: string
+	azimuth: string;
 }>;
 
 export type TimelineEvent =
