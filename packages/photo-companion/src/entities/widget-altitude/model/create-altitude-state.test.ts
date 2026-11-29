@@ -1,7 +1,6 @@
 import { cleanup } from "@solidjs/testing-library";
 import { renderHook } from "~test";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ALTITUDE_WIDGET_CONFIG } from "../config";
@@ -12,9 +11,9 @@ describe("altitude state updates", () => {
 		const [ date, setDate ] = createSignal(new Date(2026, 9, 21, 12));
 		const [ latitude, setLatitude ] = createSignal(30);
 		const getPosition = vi.fn((input: {
-					instant: DateLike;
-					observer: { latitude: number }
-				}) => ({
+			instant: DateLike;
+			observer: { latitude: number };
+		}) => ({
 			apparentAltitude: input.observer.latitude * Math.sin(new Date(input.instant).getHours() * Math.PI / 12)
 		}));
 		const state = renderHook(() => createAltitudeState({
@@ -38,7 +37,7 @@ describe("altitude state updates", () => {
 		expect(state.range()).toBe(firstRange);
 		expect(state.getAltitude("sun")).toBe(-30);
 		expect(state.cursorX()).toBeGreaterThan(firstX);
-		expect(getPosition).toHaveBeenCalledTimes(1);
+		expect(getPosition).toHaveBeenCalledOnce();
 		setLatitude(60);
 		flush();
 		expect(state.series()).not.toBe(firstSeries);

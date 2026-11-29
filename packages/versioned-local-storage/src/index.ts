@@ -27,7 +27,7 @@ export class Storage<T> {
 
 		if (isNonNullable(options.version)) {
 			if (!isNonNegativeInteger(options.version)) {
-				throw new Error(`version should be a non-negative integer: ${options.version} was provided`);
+				throw new Error(`version should be a non-negative integer: ${String(options.version)} was provided`);
 			}
 
 			this.version = options.version;

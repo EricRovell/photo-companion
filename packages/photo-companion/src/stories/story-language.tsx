@@ -33,7 +33,9 @@ export function StoryTranslationProvider(props: ParentProps) {
 
 	return (
 		<Loading>
-			<TranslationProvider>{props.children}</TranslationProvider>
+			<TranslationProvider language={settings.language}>
+				{props.children}
+			</TranslationProvider>
 		</Loading>
 	);
 }

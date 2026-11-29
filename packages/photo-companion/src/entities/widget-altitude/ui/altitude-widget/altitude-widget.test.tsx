@@ -1,7 +1,6 @@
 import { fireEvent, render, within } from "@solidjs/testing-library";
 import { formatTestTime } from "~test";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { degreesFormatter } from "utils/formatters";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -16,8 +15,10 @@ const degrees = degreesFormatter("en");
 
 vi.mock(import("~/features/translation"));
 
-function Preview(props: { date: Date;
-moon?: boolean }) {
+function Preview(props: {
+	date: Date;
+	moon?: boolean;
+}) {
 	const entities: AltitudeEntity[] = [
 		{
 			getPosition: ({ instant }) => ({ apparentAltitude: new Date(instant).getUTCHours() - 12 }),

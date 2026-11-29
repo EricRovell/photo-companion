@@ -1,4 +1,5 @@
 import { Show } from "solid-js";
+import { isNonEmptyString } from "utils/validators";
 
 import { Button, Icon } from "~/shared/ui";
 import { createNotification } from "~/shared/ui/notifications";
@@ -23,6 +24,7 @@ export function DeviceHeadingToggle(props: Props) {
 			case "denied": return props.labels.alignDenied;
 			case "timeout": return props.labels.alignTimeout;
 			case "unavailable": return props.labels.alignUnavailable;
+			case null:
 			default: return null;
 		}
 	};
@@ -30,7 +32,7 @@ export function DeviceHeadingToggle(props: Props) {
 	createNotification(() => {
 		const message = getErrorMessage(props.error);
 
-		return message ? {
+		return isNonEmptyString(message) ? {
 			description: props.error === "denied" ? props.labels.alignDeniedReason : undefined,
 			duration: 5000,
 			title: message,

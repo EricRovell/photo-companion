@@ -20,7 +20,7 @@ import type { StoryEnvironmentArgs } from "./story-controls";
 
 function StoryLocationQuery(props: {
 	children: Element;
-	options: StoryEnvironmentArgs
+	options: StoryEnvironmentArgs;
 }) {
 	useLocationQuery();
 	const { setSettings } = useSettings();

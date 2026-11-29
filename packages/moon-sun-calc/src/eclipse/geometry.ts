@@ -98,8 +98,10 @@ export function getHorizontalOffsets(
 	centerAltitude: Degree,
 	targetAzimuth: Degree,
 	targetAltitude: Degree
-): { altitude: Degree;
-azimuth: Degree } {
+): {
+	altitude: Degree;
+	azimuth: Degree;
+} {
 	const centerAzimuthRadians = toRadians(centerAzimuth);
 	const centerAltitudeRadians = toRadians(centerAltitude);
 	const center = horizontalVector(centerAzimuth, centerAltitude);

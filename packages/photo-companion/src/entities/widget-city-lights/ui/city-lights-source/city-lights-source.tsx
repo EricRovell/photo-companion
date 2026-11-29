@@ -1,4 +1,5 @@
 import { createUniqueId, Show } from "solid-js";
+import { isNonEmptyString } from "utils/validators";
 
 import type { LightsScheduleSource } from "types";
 
@@ -47,7 +48,7 @@ export function CityLightsSource(props: Props) {
 			</div>
 			<Show when={props.uncertainty ?? props.reservedUncertainty}>
 				<Text
-					aria-hidden={!props.uncertainty ? "true" : "false"}
+					aria-hidden={isNonEmptyString(props.uncertainty) ? "false" : "true"}
 					class={styles.uncertainty}
 					color="secondary"
 					variant="text-xs"

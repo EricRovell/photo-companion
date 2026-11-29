@@ -8,8 +8,35 @@
 	"plugins": [
 		"@stylistic/stylelint-plugin"
 	],
+	"reportDescriptionlessDisables": true,
+	"reportInvalidScopeDisables": true,
+	"reportNeedlessDisables": true,
+	"reportUnscopedDisables": true,
+	"overrides": [
+		{
+			"files": [ "**/*.module.css" ],
+			"rules": {
+				"selector-max-compound-selectors": 4,
+				"selector-max-id": 0
+			}
+		},
+		{
+			"files": [
+				"packages/photo-companion/src/app/styles/*.css",
+				"packages/photo-companion/.storybook/preview.css"
+			],
+			"referenceFiles": [
+				"packages/photo-companion/src/app/styles/{globals,main,tokens,utils}.css"
+			],
+			"rules": { "no-unknown-custom-properties": true }
+		}
+	],
 	"rules": {
+		"declaration-no-important": true,
+		"function-no-unknown": true,
+		"max-nesting-depth": 3,
 		"no-descending-specificity": null,
+		"no-unknown-animations": true,
 		"selector-pseudo-class-no-unknown": [ true,	{
 			"ignorePseudoClasses": [ "global" ]
 		}],
@@ -19,7 +46,25 @@
 				"r"
 			]
 		}],
+		"@stylistic/block-closing-brace-empty-line-before": "never",
+		"@stylistic/block-closing-brace-newline-before": "always-multi-line",
+		"@stylistic/block-opening-brace-newline-after": "always-multi-line",
+		"@stylistic/block-opening-brace-space-before": "always",
+		"@stylistic/color-hex-case": "upper",
+		"@stylistic/declaration-block-single-line-max-declarations": 1,
+		"@stylistic/declaration-block-trailing-semicolon": "always",
+		"@stylistic/declaration-colon-space-after": "always-single-line",
+		"@stylistic/declaration-colon-space-before": "never",
+		"@stylistic/function-comma-space-after": "always-single-line",
+		"@stylistic/function-parentheses-space-inside": "never-single-line",
 		"@stylistic/indentation": "tab",
-		"@stylistic/color-hex-case": "upper"
+		"@stylistic/max-empty-lines": 1,
+		"@stylistic/no-eol-whitespace": true,
+		"@stylistic/no-missing-end-of-source-newline": true,
+		"@stylistic/number-leading-zero": "always",
+		"@stylistic/number-no-trailing-zeros": true,
+		"@stylistic/selector-combinator-space-after": "always",
+		"@stylistic/selector-combinator-space-before": "always",
+		"@stylistic/selector-list-comma-newline-after": "always"
 	}
 }

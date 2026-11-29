@@ -23,7 +23,6 @@ export interface CircleCommonProps extends JSX.SvgSVGAttributes<SVGCircleElement
 
 type CircleProps = JSX.SvgSVGAttributes<SVGCircleElement>;
 
-
 const DEFAULT_PROPS = {
 	phase: 0,
 	precision: 0.025,

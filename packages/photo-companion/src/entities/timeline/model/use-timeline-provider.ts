@@ -21,7 +21,7 @@ type EventProviderByArgTypeAndEvent<
 
 type EventProviderByInput<T extends ProviderArgType> = T extends unknown
 	? EventProviderByArgTypeAndEvent<T, TimelineEvent>
-	: never
+	: never;
 
 type EventProvider = EventProviderByInput<ProviderArgType>;
 

@@ -26,4 +26,4 @@ export function BridgesStateAll(props: Props) {
 			</PropertyList.Value>
 		</PropertyList.Item>
 	);
-};
+}

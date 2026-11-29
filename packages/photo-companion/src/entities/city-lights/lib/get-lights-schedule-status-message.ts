@@ -13,6 +13,7 @@ export function getLightsScheduleStatusMessage(
 			return translation.MESSAGE.LIGHTS_CONTINUOUS_DAYLIGHT;
 		case "UNAVAILABLE":
 			return translation.MESSAGE.LIGHTS_SCHEDULE_UNAVAILABLE;
+		case "SCHEDULED":
 		default:
 			return null;
 	}

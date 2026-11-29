@@ -73,7 +73,8 @@ describe("MoonPhasesCalendar", () => {
 		expect(view.getByRole("status")).toHaveTextContent("2027-12-31T23:00:00");
 
 		fireEvent.click(view.getByRole("button", { name: "Previous month" }));
-		expect(await view.findByRole("table", { name: "January 2028" })).toBeInTheDocument();
+		const previousMonth = await view.findByRole("table", { name: "January 2028" });
+		expect(previousMonth).toBeInTheDocument();
 	});
 
 	it("links ordinary and primary phase dates at the app's displayed time", async () => {
@@ -121,7 +122,8 @@ describe("MoonPhasesCalendar", () => {
 		assert.isNotNull(href);
 		expect(href).toContain("datetime=2026-12-01T09%3A00%3A00");
 		view.history.set({ value: href });
-		expect(await view.findByRole("table", { name: "December 2026" })).toBeInTheDocument();
+		const december = await view.findByRole("table", { name: "December 2026" });
+		expect(december).toBeInTheDocument();
 	});
 
 	it("marks the date from the datetime control and follows date changes", async () => {

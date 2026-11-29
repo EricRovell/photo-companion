@@ -24,8 +24,14 @@ interface Fixture {
 	when: string;
 }
 
-const generateBridgeScheduleFixtures = (bridgeName) => {
+const generateBridgeScheduleFixtures = (bridgeName: BridgeName) => {
 	const scheduleList = data.bridges[bridgeName];
+	const lastOpening = scheduleList.at(-1);
+
+	if (!lastOpening) {
+		throw new Error(`Expected openings for ${bridgeName}`);
+	}
+
 	const fixtures: Fixture[] = [];
 
 	fixtures.push({
@@ -38,7 +44,7 @@ const generateBridgeScheduleFixtures = (bridgeName) => {
 
 	fixtures.push({
 		bridgeName,
-		date: new Date(data.year, 5, 21, scheduleList.at(-1)[2] + 1, scheduleList.at(-1)[3], 0, 0),
+		date: new Date(data.year, 5, 21, lastOpening[2] + 1, lastOpening[3], 0, 0),
 		open: false,
 		timestamp: new Date(data.year, 5, 22, scheduleList[0][0], scheduleList[0][1], 0, 0).getTime(),
 		when: "after last opening"
@@ -143,7 +149,7 @@ describe("Drawbridges schedule, Saint-Petersburg, Russia", () => {
 
 		for (const entries of Object.values(data.bridges)) {
 			const minutesOpen = entries[0][0] * 60 + entries[0][1];
-			const minutesClose = entries[entries.length - 1][2] * 60 +  entries[entries.length - 1][3];
+			const minutesClose = entries[entries.length - 1][2] * 60 + entries[entries.length - 1][3];
 
 			firstTimeMinutes = Math.min(firstTimeMinutes, minutesOpen);
 			lastTimeMinutes = Math.max(lastTimeMinutes, minutesClose);

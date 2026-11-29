@@ -1,5 +1,4 @@
-import { flush } from "solid-js";
-import { createRoot, createSignal } from "solid-js";
+import { createRoot, createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ALTITUDE_WIDGET_CONFIG } from "../config";
@@ -53,24 +52,24 @@ function frame(day: number, offset: number): AltitudeChartFrame {
 		cursorX: 100 + offset,
 		day: {
 			end,
-			start 
+			start
 		},
 		range: {
 			max: offset + 25,
-			min: offset - 25 
+			min: offset - 25
 		},
 		series: new Map([ [ "sun", [
 			{
 				altitude: offset - 20,
-				timestamp: start 
+				timestamp: start
 			},
 			{
 				altitude: offset,
-				timestamp: (start + end) / 2 
+				timestamp: (start + end) / 2
 			},
 			{
 				altitude: offset + 20,
-				timestamp: end 
+				timestamp: end
 			}
 		] ] ])
 	};
@@ -116,7 +115,7 @@ describe("altitude day transitions", () => {
 		expect(state.chart().cursorX).toBeCloseTo(120);
 		expect(state.chart().range).toStrictEqual({
 			max: 45,
-			min: -5 
+			min: -5
 		});
 		expect(state.chart().series.get("sun")?.map(point => point.altitude)).toStrictEqual([ 0, 20, 40 ]);
 		advanceFrame(DURATION / 2);
@@ -209,7 +208,7 @@ describe("altitude day transitions", () => {
 					entities: [ {
 						getPosition,
 						id: "sun",
-						label: "Sun" 
+						label: "Sun"
 					} ],
 					latitude: 0,
 					longitude: 0,
@@ -232,7 +231,7 @@ describe("altitude day transitions", () => {
 		expect(state.getMarkerAltitude("sun")).toBeCloseTo(-15);
 		expect(state.range()).toStrictEqual({
 			max: 40,
-			min: -30 
+			min: -30
 		});
 		expect(middlePath).not.toBe(initialPath);
 		advanceFrame(DURATION / 2);

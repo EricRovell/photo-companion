@@ -1,5 +1,4 @@
-import { type Accessor, createMemo, flush } from "solid-js";
-import { createStore } from "solid-js";
+import { type Accessor, createMemo, createStore, flush } from "solid-js";
 
 import { createEventListener } from "./create-event-listener";
 

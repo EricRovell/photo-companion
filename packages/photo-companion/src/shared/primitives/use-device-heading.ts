@@ -52,12 +52,12 @@ function getRequestError(error: unknown): DeviceHeadingError {
 }
 
 export function useDeviceHeading(options: DeviceHeadingOptions = {}): {
-    canAlign: () => boolean;
-    error: () => DeviceHeadingError | null;
-    heading: () => null | number;
-    requestHeading: () => Promise<void>;
-    status: () => DeviceHeadingStatus;
-    stopHeading: () => void;
+	canAlign: () => boolean;
+	error: () => DeviceHeadingError | null;
+	heading: () => null | number;
+	requestHeading: () => Promise<void>;
+	status: () => DeviceHeadingStatus;
+	stopHeading: () => void;
 } {
 	const [ heading, setHeading ] = createSignal<null | number>(null);
 	const [ status, setStatus ] = createSignal<DeviceHeadingStatus>("idle");

@@ -1,29 +1,11 @@
-# ESlint rule: JSX wrapping
+# ESLint rules
 
-The local `jsx/wrap-props` rule formats `.tsx` files without a separate formatter. It measures width from the opening `<`, excluding indentation and preceding code.
+Each directory contains `<rule-name>.js`, `<rule-name>.test.js`, and a README. Its `index.js` re-exports the implementation, and the root `index.js` collects those exports for the ESLint config.
 
-When inline JSX exceeds the limit, the fixer moves children onto separate lines first. If the opening tag still exceeds the limit, it puts each prop and the closing bracket on separate lines. Self-closing tags wrap props directly.
+| Rule | Purpose |
+| --- | --- |
+| [jsx/wrap-props](./jsx-wrap-props/README.md) | Wrap JSX children and props to fit the configured width. |
+| [fsd/relative-imports-within-slice](./relative-imports-within-slice/README.md) | Require relative imports and re-exports within a Feature-Sliced Design slice. |
+| [format/return-object-newline](./return-object-newline/README.md) | Expand single-line object literals with properties in return statements. |
 
-For example, with the default 65-column limit:
-
-```tsx
-// Before
-<Text as="p" color="secondary">A longer description for the current photo.</Text>
-
-// After
-<Text as="p" color="secondary">
-	A longer description for the current photo.
-</Text>
-```
-
-Configure the rule in [eslint.config.js](../../../eslint.config.js):
-
-```js
-"jsx/wrap-props": [ "error", { maxWidth: 65, tabWidth: 2 } ]
-```
-
-`maxWidth` sets the wrapping threshold. `tabWidth` sets tab stops within JSX; leading indentation never counts toward the limit.
-
-Apply fixes with `pnpm lint:code:fix`.
-
-The fixer preserves comments, existing multiline children, and meaningful text whitespace. It keeps already multiline opening tags at one prop per line and does not automatically collapse them back onto one line.
+Run all rule tests from the repository root with `pnpm test:unit tooling/eslint/rules`.

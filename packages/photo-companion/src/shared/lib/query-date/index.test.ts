@@ -7,7 +7,7 @@ const NOW = new Date(2026, 7, 2, 10, 30, 47, 321);
 describe("query dates", () => {
 	beforeEach(() => {
 		vi.setSystemTime(NOW);
-		vi.spyOn(console, "warn").mockImplementation(() => void 0);
+		vi.spyOn(console, "warn").mockReturnValue(undefined);
 	});
 
 	afterEach(() => {

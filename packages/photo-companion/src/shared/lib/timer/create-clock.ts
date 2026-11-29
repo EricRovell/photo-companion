@@ -40,6 +40,8 @@ export function createClock(throttleInterval = 15_000, refreshWhen?: Accessor<bo
 
 			return () => clearInterval(interval);
 		}
+
+		return undefined;
 	});
 
 	return {

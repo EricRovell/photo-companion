@@ -33,7 +33,7 @@ export type ROUTE_PRIMARY_LABEL =
 	| "MOON"
 	| "NOW"
 	| "SUN"
-	| "TIMELINE"
+	| "TIMELINE";
 
 export const NAVIGATION_TAB_DATA: Record<ROUTE_LABEL, NavigationRoute> = {
 	ABOUT: {

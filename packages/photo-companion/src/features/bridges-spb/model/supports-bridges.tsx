@@ -10,4 +10,4 @@ export function SupportsBridges(props: ParentProps) {
 			{props.children}
 		</Show>
 	);
-};
+}

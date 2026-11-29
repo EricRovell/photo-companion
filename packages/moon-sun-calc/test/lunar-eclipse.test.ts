@@ -164,7 +164,7 @@ describe("Lunar eclipses", () => {
 
 	it.each<{
 		expected: LunarEclipsePhase;
-		instant: string
+		instant: string;
 	}>([
 		{
 			expected: "NONE",

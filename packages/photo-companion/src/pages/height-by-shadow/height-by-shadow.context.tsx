@@ -1,5 +1,4 @@
-import { createContext, createMemo, useContext } from "solid-js";
-import { createStore, snapshot } from "solid-js";
+import { createContext, createMemo, createStore, snapshot, useContext } from "solid-js";
 import { convertIntoDegrees, type Degrees } from "utils/math";
 import { isNullable } from "utils/validators";
 
@@ -12,12 +11,12 @@ import { validate } from "./lib";
 export interface Model {
 	date: Date;
 	latitude: Degrees;
-	latitude_direction: "N" | "S",
+	latitude_direction: "N" | "S";
 	length_shadow: number;
 	level_object?: number;
 	level_shadow?: number;
 	longitude: Degrees;
-	longitude_direction: "E" | "W"
+	longitude_direction: "E" | "W";
 	solar_azimuth_angle: number;
 }
 

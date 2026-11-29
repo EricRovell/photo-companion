@@ -4,7 +4,10 @@
 		"module": "ESNext",
 		"esModuleInterop": true,
 		"moduleResolution": "bundler",
-		"strict": true
+		"strict": true,
+		"exactOptionalPropertyTypes": true,
+		"noUncheckedIndexedAccess": true,
+		"noImplicitReturns": true
 	},
 	"include": [
 		"./src/*.ts"

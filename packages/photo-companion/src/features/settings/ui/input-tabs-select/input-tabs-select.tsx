@@ -11,7 +11,7 @@ import styles from "./input-tabs-select.module.css";
 const OPTIONS_MIN_COUNT = 1;
 
 interface InputTabsSelectProps {
-	tabs: ROUTE_PRIMARY_LABEL[]
+	tabs: ROUTE_PRIMARY_LABEL[];
 }
 
 export function InputTabsSelect(props: InputTabsSelectProps) {

@@ -11,7 +11,7 @@ import { PropertyList, Text } from "~/shared/ui";
 
 const NowLightsInfo = () => {
 	const { format, t } = useTranslation();
-	const { getCity, getScheduleByDate, getStateByDate} = useCityLights();
+	const { getCity, getScheduleByDate, getStateByDate } = useCityLights();
 
 	const getSchedule = getScheduleByDate;
 

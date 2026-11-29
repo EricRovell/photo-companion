@@ -1,11 +1,11 @@
 interface DateParams {
-	date: number
-	hours: number
-	milliseconds: number
-	minutes: number
-	month: number
-	seconds: number
-	year: number,
+	date: number;
+	hours: number;
+	milliseconds: number;
+	minutes: number;
+	month: number;
+	seconds: number;
+	year: number;
 }
 
 export function getDate({ date, hours, milliseconds, minutes, month, seconds, year }: Partial<DateParams>) {

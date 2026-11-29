@@ -72,7 +72,7 @@ export function createContextState() {
 			watchInstallation();
 		} catch (error) {
 			serviceWorkers.removeEventListener("controllerchange", handleControllerChange);
-			console.error(`Service worker registration failed with ${error}`);
+			console.error(`Service worker registration failed with ${String(error)}`);
 		} finally {
 			registering = false;
 		}

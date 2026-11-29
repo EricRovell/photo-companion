@@ -7,7 +7,9 @@ import { Redirect } from "./redirect";
 afterEach(async () => {
 	cleanup();
 	// Memory history schedules scrolling after each navigation.
-	await new Promise(resolve => setTimeout(resolve, 0));
+	await new Promise(resolve => {
+		setTimeout(resolve, 0);
+	});
 	vi.unstubAllGlobals();
 });
 

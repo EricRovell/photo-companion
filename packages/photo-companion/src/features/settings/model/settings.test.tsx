@@ -42,8 +42,7 @@ describe("settings persistence", () => {
 			city: "MOSCOW"
 		}));
 
-
-		expect(JSON.parse(localStorage.getItem("settings:4") ?? "null").city).toBe("MOSCOW");
+		expect(JSON.parse(localStorage.getItem("settings:4") ?? "null")).toHaveProperty("city", "MOSCOW");
 
 		flush();
 		expect(result.settings.city).toBe("MOSCOW");

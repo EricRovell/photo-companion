@@ -73,9 +73,9 @@ export function createEventListener<E>(input: Input<E>): VoidFn {
 	};
 
 	const register = ({ event, listener, options, target }: {
-		event: E,
-		listener: Input<E>["listener"],
-		options: Input<E>["options"],
+		event: E;
+		listener: Input<E>["listener"];
+		options: Input<E>["options"];
 		target: Document | HTMLElement | Window;
 	}) => {
 		// @ts-expect-error: TODO type check

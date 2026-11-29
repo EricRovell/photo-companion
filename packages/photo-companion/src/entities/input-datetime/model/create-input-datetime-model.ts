@@ -1,5 +1,4 @@
-import { type Accessor, createEffect, createMemo, flush, untrack } from "solid-js";
-import { createStore } from "solid-js";
+import { type Accessor, createEffect, createMemo, createStore, flush, untrack } from "solid-js";
 import { isNullable } from "utils/validators";
 
 import type { JSX } from "@solidjs/web";
@@ -129,7 +128,9 @@ export function createInputDatetimeModel(options: CreateInputDatetimeModelOption
 		disabled: options.disabled,
 		onDatetimeChange: options.onDatetimeChange,
 		setDate,
-		setPendingValue: value => pendingValue = value
+		setPendingValue: value => {
+			pendingValue = value;
+		}
 	});
 
 	const handleKeyDown: JSX.EventHandlerUnion<HTMLDivElement, KeyboardEvent> = (event) => {

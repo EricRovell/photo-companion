@@ -70,9 +70,9 @@ export function initLightsProvider(
 
 	/**
 	 * Returns the state for current moment and a time till the next event.
-	 * 
+	 *
 	 * There are 3 cases, when the time right now is:
-	 * 
+	 *
 	 * - Before the lights end;
 	 * - Before lights start;
 	 * - During the lights before they end the next day;

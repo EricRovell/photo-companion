@@ -29,7 +29,7 @@ export interface NavigationSchedule {
 		dateStart: number,
 		monthEnd: number,
 		dateEnd: number
-	],
+	];
 	// the date the schedule was updated
 	year: number;
 }

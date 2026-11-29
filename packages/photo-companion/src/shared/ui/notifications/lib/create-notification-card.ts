@@ -1,3 +1,5 @@
+import { isNonEmptyString } from "utils/validators";
+
 import { NOTIFICATIONS_CONFIG } from "../consts";
 import { createNotificationTimer } from "../model";
 import { createNotificationIcon } from "./create-notification-icon";
@@ -49,7 +51,7 @@ export const createNotificationCard = ({
 			title.textContent = current.title;
 			body.append(title);
 
-			if (current.description) {
+			if (isNonEmptyString(current.description)) {
 				const description = document.createElement("p");
 				description.className = styles.description;
 				description.textContent = current.description;
@@ -126,7 +128,7 @@ export const createNotificationCard = ({
 
 		distance = event.clientX - pointer.x;
 
-		if (!element.dataset.dragging && Math.abs(event.clientY - pointer.y) > Math.abs(distance)) {
+		if (element.dataset.dragging !== "true" && Math.abs(event.clientY - pointer.y) > Math.abs(distance)) {
 			resetSwipe();
 
 			return;
@@ -179,6 +181,8 @@ export const createNotificationCard = ({
 
 			return closing ? buttons[buttons.length - 1] : buttons[0];
 		}
+
+		return undefined;
 	};
 
 	const leave = (onRemove: () => void) => {

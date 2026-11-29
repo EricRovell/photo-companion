@@ -34,7 +34,6 @@ const DEFAULT_PROPS = {
 	variant: "text-m"
 } as const;
 
-
 export function Text<T extends ValidComponent = "span">(allProps: TextProps<T>) {
 	const props = merge(DEFAULT_PROPS, allProps);
 	const rest = omit(props, "align",

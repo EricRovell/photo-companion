@@ -47,7 +47,9 @@ function getTemplateSignature(message: string, path: string): TemplateSignature 
 			const openTag = openTags.pop();
 
 			if (openTag !== name) {
-				throw new Error(`${path} closes <${name}> while <${openTag}> is open`);
+				const expectedTag = openTag === undefined ? "no tag" : `<${openTag}>`;
+
+				throw new Error(`${path} closes <${name}> while ${expectedTag} is open`);
 			}
 		} else {
 			openTags.push(name);

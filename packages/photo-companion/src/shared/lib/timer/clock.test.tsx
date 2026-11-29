@@ -1,7 +1,6 @@
 import { cleanup, fireEvent } from "@solidjs/testing-library";
 import { renderHook } from "~test";
-import { flush } from "solid-js";
-import { createMemo } from "solid-js";
+import { createMemo, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { ParentProps } from "solid-js";
@@ -60,13 +59,13 @@ describe("useClock", () => {
 
 		expect(vi.getTimerCount()).toBe(1);
 		expect(result.throttled.getTimestamp).toBe(result.peer.getTimestamp);
-		expect(calculate).toHaveBeenCalledTimes(1);
+		expect(calculate).toHaveBeenCalledOnce();
 
 		vi.advanceTimersByTime(14_999);
 		flush();
 		expect(result.clock.getTimestamp()).toBe(NOW + 14_000);
 		expect(result.throttled.getTimestamp()).toBe(NOW);
-		expect(calculate).toHaveBeenCalledTimes(1);
+		expect(calculate).toHaveBeenCalledOnce();
 
 		vi.advanceTimersByTime(1);
 		flush();

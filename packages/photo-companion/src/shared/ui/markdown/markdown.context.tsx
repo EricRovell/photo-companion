@@ -1,6 +1,6 @@
 import { createContext, createSignal, type ParentProps, useContext } from "solid-js";
 
-import type { DefinitionProps} from "./markdown.types";
+import type { DefinitionProps } from "./markdown.types";
 
 type DefinitionContextValue = Record<string, Pick<DefinitionProps, "label" | "title" | "url">>;
 

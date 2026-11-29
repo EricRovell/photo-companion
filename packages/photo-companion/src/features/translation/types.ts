@@ -72,7 +72,7 @@ export interface Translation {
 		NEGATIVE_HEIGHT: string;
 		SOLAR_AZIMUTH_ANGLE: string;
 		SUN_AZIMUTH_NOT_VISIBLE: string;
-	},
+	};
 	HEIGHT_BY_SHADOW: {
 		RESULT: `${string}{altitude}${string}`
 			& `${string}{height}${string}`

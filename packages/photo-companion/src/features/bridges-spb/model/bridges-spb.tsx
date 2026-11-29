@@ -27,8 +27,8 @@ function createBridgesState() {
 	const bridgesState = createMemo(() => {
 		const currentState = getBridgesState(getDatetime());
 		const output: {
-			name: BridgeName,
-			open: boolean
+			name: BridgeName;
+			open: boolean;
 		}[] = [];
 
 		for (const [ name, state ] of objectEntries(currentState)) {

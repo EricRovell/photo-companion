@@ -2,11 +2,11 @@
 	width: var(--bulb-size);
 	height: var(--bulb-size);
 	transition:
-		filter 0.250s ease-in-out,
-		fill 0.250s ease-in-out;
+		filter 0.25s ease-in-out,
+		fill 0.25s ease-in-out;
 
 	& path {
-		transition: fill 0.250s ease-in-out;
+		transition: fill 0.25s ease-in-out;
 	}
 
 	&[data-glow],

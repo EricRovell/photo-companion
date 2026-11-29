@@ -2,7 +2,7 @@ import { createContext } from "solid-js";
 
 import { createProvider } from "~/shared/lib/create-provider";
 
-import { createMoonServiceState } from ".";
+import { createMoonServiceState } from "./create-moon-service-state";
 
 const MoonServiceContext = createContext<ReturnType<typeof createMoonServiceState>>();
 

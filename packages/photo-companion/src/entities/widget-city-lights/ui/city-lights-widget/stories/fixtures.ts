@@ -118,9 +118,11 @@ export function createScenario(options: ScenarioOptions = {}): CityLightsWidgetP
 	};
 }
 
-export const edgeScenarios: { description: string;
-options: ScenarioOptions;
-title: string }[] = [
+export const edgeScenarios: {
+	description: string;
+	options: ScenarioOptions;
+	title: string;
+}[] = [
 	{
 		description: "Countdown to switch-on while the lights are off.",
 		options: { hour: 15 },

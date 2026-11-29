@@ -3,13 +3,14 @@
 }
 
 .button[data-appearance="outline"] {
+	--button-text-color: var(--color-text-secondary);
+
 	gap: var(--space-2);
 	min-width: 10rem;
 	min-height: 2.25rem;
 	padding: var(--space-2) var(--space-3);
 	border-width: 1px;
 	border-radius: 999px;
-	color: var(--color-text-secondary);
 	font-size: var(--font-size-2);
 	font-weight: 500;
 	line-height: 1.25;
@@ -20,12 +21,13 @@
 		color 200ms ease;
 
 	&:hover {
-		color: var(--color-text);
+		--button-text-color: var(--color-text);
 	}
 
 	&[aria-pressed="true"] {
+		--button-text-color: var(--color-success);
+
 		border-color: color-mix(in srgb, var(--color-success) 45%, var(--color-border));
-		color: var(--color-success);
 		background-color: color-mix(in srgb, var(--color-success) 10%, transparent);
 
 		&:hover {

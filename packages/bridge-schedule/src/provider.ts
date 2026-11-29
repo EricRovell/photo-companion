@@ -12,7 +12,7 @@ import type { BridgeName, BridgeScheduleEntry, BridgeState } from "./types";
  *
  * `ignoreNavigationSchedule` option let's the function ignore the navigation period
  * as if the bridges were operational throughout the year.
- * 
+ *
  * The current date is used as fallback.
  */
 export function getBridgeState(name: BridgeName, date: DateLike, ignoreNavigationSchedule?: true): BridgeState;
@@ -108,12 +108,12 @@ export function getBridgeState(name: BridgeName, date: DateLike = Date.now(), ig
 		}
 	}
 
-	throw new Error(`The calculations are wrong, there is one opening for ${name} bridge and no result is found at ${date}.`);
+	throw new Error(`The calculations are wrong, there is one opening for ${name} bridge and no result is found at ${String(date)}.`);
 }
 
 /**
  * Returns bridges state by a given date. The navigation period is taken into account.
- * 
+ *
  * The current date is used as fallback.
  */
 export function getBridgesState(date: DateLike = Date.now(), ignoreNavigation: Undefinable<true> = true): Record<BridgeName, boolean> {
@@ -129,9 +129,9 @@ export function getBridgesState(date: DateLike = Date.now(), ignoreNavigation: U
 
 /**
  * Returns the closest bridge event from the given date.
- * 
+ *
  * The current date is used as fallback.
- * 
+ *
  * TODO: refactor and move to "events" file
  */
 export function getNextBridgeEvent(date: DateLike = Date.now()): BridgeState {
@@ -146,7 +146,7 @@ export function getNextBridgeEvent(date: DateLike = Date.now()): BridgeState {
 	}
 
 	if (isNullable(nextEventState)) {
-		throw new Error(`Something is wrong, for the ${date} the next event is ${nextEventState}`);
+		throw new Error(`No upcoming bridge event found at ${String(date)}`);
 	}
 
 	return nextEventState;

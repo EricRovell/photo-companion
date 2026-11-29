@@ -15,8 +15,10 @@ export function getRiseSetMidnights(rise: Nullish<Date>, set: Nullish<Date>) {
 		return [];
 	}
 
-	const midnights: { date: Date;
-progress: number }[] = [];
+	const midnights: {
+		date: Date;
+		progress: number;
+	}[] = [];
 
 	const midnight = new Date(start);
 	midnight.setHours(24, 0, 0, 0);

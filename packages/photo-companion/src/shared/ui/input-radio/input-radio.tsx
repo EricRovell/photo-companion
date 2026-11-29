@@ -7,7 +7,7 @@ import type { Classes } from "../../types";
 import styles from "./input-radio.module.css";
 
 interface InputRadioOption {
-	disabled?: boolean,
+	disabled?: boolean;
 	label: string;
 	selected?: boolean;
 	value: string;

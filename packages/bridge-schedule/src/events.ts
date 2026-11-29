@@ -2,10 +2,9 @@ import { dateFrom } from "utils/date";
 
 import type { BridgeEvent } from "types";
 
+import { SUPPORTED_BRIDGES_NAME_SET } from "./const";
 import { isNavigationTime } from "./navigation";
 import { schedule } from "./schedule";
-
-import { SUPPORTED_BRIDGES_NAME_SET } from ".";
 
 /**
  * Returns all bridge events occurred at the given date.
@@ -16,7 +15,6 @@ import { SUPPORTED_BRIDGES_NAME_SET } from ".";
 export function getBridgeEvents(date = new Date()): BridgeEvent[] {
 	const events: BridgeEvent[] = [];
 
-	// 
 	if (!isNavigationTime(date)) {
 		return events;
 	}

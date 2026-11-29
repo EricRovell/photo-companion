@@ -1,3 +1,5 @@
+import { isNonEmptyString } from "utils/validators";
+
 import type { CreateNotificationInteractionsParams, NotificationDragChange } from "../types";
 
 export const createNotificationInteractions = ({
@@ -83,11 +85,12 @@ export const createNotificationInteractions = ({
 		}
 
 		const item = event.target instanceof Element ? event.target.closest<HTMLLIElement>("li[data-id]") : null;
+		const id = item?.dataset.id;
 
-		if (item?.dataset.id) {
+		if (isNonEmptyString(id)) {
 			event.preventDefault();
 			event.stopPropagation();
-			center.dismiss(item.dataset.id);
+			center.dismiss(id);
 		} else {
 			pinned = false;
 			onChange();

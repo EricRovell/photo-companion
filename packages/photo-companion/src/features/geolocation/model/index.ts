@@ -1,5 +1,4 @@
-import { onSettled } from "solid-js";
-import { createStore } from "solid-js";
+import { createStore, onSettled } from "solid-js";
 import { isNullable } from "utils/validators";
 
 interface GeolocationStore {

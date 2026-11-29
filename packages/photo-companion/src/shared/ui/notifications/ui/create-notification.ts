@@ -1,4 +1,5 @@
 import { createEffect, createUniqueId, onCleanup, untrack } from "solid-js";
+import { isNullable } from "utils/validators";
 
 import { isAccessor } from "~/shared/primitives";
 
@@ -14,11 +15,15 @@ export const createNotification = (source: NotificationSource, { center = notifi
 	createEffect(() => {
 		const value = isAccessor(source) ? source() : source;
 
+		if (value === false || isNullable(value)) {
+			return null;
+		}
+
 		// Read object getters inside the effect so they can track reactive values too.
-		return value ? {
+		return {
 			...value,
 			id
-		} : null;
+		};
 
 	}, (options) => {
 		if (options) {

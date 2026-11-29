@@ -1,5 +1,6 @@
 import { useLocation } from "@solidjs/router";
 import { createMemo, omit } from "solid-js";
+import { isNullable } from "utils/validators";
 
 import { Link, type LinkProps } from "~/shared/ui";
 
@@ -12,13 +13,15 @@ export function LinkQuery(props: LinkProps) {
 	const search = createMemo(() => location.search);
 
 	const query = () => {
-		if (!props.query) {
+		const extraQuery = props.query;
+
+		if (isNullable(extraQuery) || extraQuery === "") {
 			return search();
 		}
 
 		const searchParams = new URLSearchParams(search());
 
-		for (const [ key, value ] of props.query) {
+		for (const [ key, value ] of new URLSearchParams(extraQuery)) {
 			searchParams.set(key, value);
 		}
 

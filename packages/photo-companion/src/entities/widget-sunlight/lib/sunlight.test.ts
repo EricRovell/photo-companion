@@ -96,7 +96,7 @@ describe("sunlight daily intervals", () => {
 		expect(day.markers).toStrictEqual([]);
 		expect(getFollowingSunlightChange(day, {
 			latitude: 90,
-			longitude: 0 
+			longitude: 0
 		})).toBeNull();
 	});
 

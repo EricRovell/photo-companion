@@ -40,7 +40,7 @@ export interface CityLightsNight {
 	start: Date;
 	ticks: {
 		position: number;
-		time: Date
+		time: Date;
 	}[];
 	windows: CityLightsNightEvent[];
 }

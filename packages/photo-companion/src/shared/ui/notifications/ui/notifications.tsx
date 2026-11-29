@@ -19,8 +19,9 @@ export function Notifications(props: NotificationsProps) {
 				viewportOptions: props
 			});
 		}
-	});
 
+		return undefined;
+	});
 
 	return (
 		<div ref={element => { host = element; }} />

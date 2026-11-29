@@ -86,11 +86,11 @@ describe("Versioned Local Storage", () => {
 				return undefined;
 			});
 
-			expect(() => new Storage(STORAGE_NAME)).toThrow();
+			expect(() => new Storage(STORAGE_NAME)).toThrow(`There is not existing storage with name: ${STORAGE_NAME}`);
 		});
 
 		it("Will throw if version is a negative number", () => {
-			expect(() => new Storage(STORAGE_NAME, { version: -STORAGE_VERSION })).toThrow();
+			expect(() => new Storage(STORAGE_NAME, { version: -STORAGE_VERSION })).toThrow("version should be a non-negative integer");
 		});
 
 		it("Will throw if existing version is corrupted", () => {
@@ -100,7 +100,7 @@ describe("Versioned Local Storage", () => {
 				return `ABC${STORAGE_VERSION}`;
 			});
 
-			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION })).toThrow();
+			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION })).toThrow(`The previous version for ${STORAGE_NAME} is broken`);
 		});
 	});
 
@@ -165,26 +165,28 @@ describe("Versioned Local Storage", () => {
 	});
 
 	describe("Errors", () => {
+		const message = "localStorage is not accessible";
+
 		it("setItem", () => {
 			const storage = new Storage(STORAGE_NAME, { version: STORAGE_VERSION });
 
 			setItemSpy.mockImplementationOnce(() => { throw new Error(); });
-			expect(() => storage.write(TEST_OBJECT)).toThrow();
+			expect(() => storage.write(TEST_OBJECT)).toThrow(message);
 		});
 
 		it("removeItem", () => {
 			removeItemSpy.mockImplementationOnce(() => { throw new Error(); });
-			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION + 1 })).toThrow();
+			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION + 1 })).toThrow(message);
 		});
 
 		it("getItem", () => {
 			getItemSpy.mockImplementationOnce(() => { throw new Error(); });
-			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION })).toThrow();
+			expect(() => new Storage(STORAGE_NAME, { version: STORAGE_VERSION })).toThrow(message);
 		});
 
 		it("clear", () => {
 			clearSpy.mockImplementationOnce(() => { throw new Error(); });
-			expect(() => Storage.reset()).toThrow();
+			expect(() => Storage.reset()).toThrow(message);
 		});
 	});
 });

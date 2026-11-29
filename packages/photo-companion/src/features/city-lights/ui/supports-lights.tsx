@@ -14,4 +14,4 @@ export function SupportsLights(props: ParentProps) {
 			</CityLightsProvider>
 		</Show>
 	);
-};
+}

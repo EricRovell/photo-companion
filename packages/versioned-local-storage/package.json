@@ -19,7 +19,7 @@
 	"license": "MIT",
 	"private": true,
 	"scripts": {
-		"lint:types": "tsc --noEmit"
+		"lint:types": "tsc --noEmit && tsc --noEmit -p tsconfig.test.json"
 	},
 	"type": "module"
 }

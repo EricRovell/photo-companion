@@ -5,7 +5,7 @@ import { convertDegreesIntoDecimal } from "utils/math";
 import { useTranslation } from "~/features/translation";
 import { Text } from "~/shared/ui";
 
-import type { Model} from "../../height-by-shadow.context";
+import type { Model } from "../../height-by-shadow.context";
 
 import styles from "./output.module.css";
 
