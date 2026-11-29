@@ -1,5 +1,4 @@
-import { createMemo, createSignal, Show } from "solid-js";
-import { snapshot } from "solid-js";
+import { createMemo, createSignal, Show, snapshot } from "solid-js";
 import { isNullable } from "utils/validators";
 
 import { useTranslation } from "~/features/translation";

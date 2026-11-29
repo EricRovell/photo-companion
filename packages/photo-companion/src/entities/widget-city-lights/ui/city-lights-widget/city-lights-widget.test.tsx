@@ -1,7 +1,6 @@
 import { fireEvent, render } from "@solidjs/testing-library";
 import { formatTestDate, formatTestTime } from "~test";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { Accessor } from "solid-js";

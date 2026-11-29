@@ -1,5 +1,4 @@
-import { omit } from "solid-js";
-import { Show } from "solid-js";
+import { omit, Show } from "solid-js";
 
 import type { JSX } from "@solidjs/web";
 

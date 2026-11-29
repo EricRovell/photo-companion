@@ -1,6 +1,5 @@
 import { isSupportedCity } from "lights-schedule";
-import { createContext } from "solid-js";
-import { createStore, reconcile, snapshot } from "solid-js";
+import { createContext, createStore, reconcile, snapshot } from "solid-js";
 import { isLatitude, isLongitude } from "utils/validators";
 import { Storage } from "versioned-local-storage";
 

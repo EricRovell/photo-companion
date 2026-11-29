@@ -1,5 +1,4 @@
-import { createContext, createMemo, useContext } from "solid-js";
-import { createStore, snapshot } from "solid-js";
+import { createContext, createMemo, createStore, snapshot, useContext } from "solid-js";
 import { convertIntoDegrees, type Degrees } from "utils/math";
 import { isNullable } from "utils/validators";
 

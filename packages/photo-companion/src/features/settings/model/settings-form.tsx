@@ -1,5 +1,4 @@
-import { createContext, type ParentProps, useContext } from "solid-js";
-import { createStore, reconcile, snapshot } from "solid-js";
+import { createContext, createStore, type ParentProps, reconcile, snapshot, useContext } from "solid-js";
 import { isNullable } from "utils/validators";
 
 import type { City } from "types";

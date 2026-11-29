@@ -20,6 +20,7 @@ export default tseslint.config(
 			...eslint.configs.recommended.rules,
 			"array-callback-return": "error",
 			"eqeqeq": "error",
+			"no-duplicate-imports": [ "error", { allowSeparateTypeImports: true } ],
 			"no-promise-executor-return": "error",
 			"no-template-curly-in-string": "error",
 			"no-unmodified-loop-condition": "error",

@@ -1,6 +1,5 @@
 import { render, within } from "@solidjs/testing-library";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { timeShortFormatter } from "utils/formatters";
 import { assert, beforeEach, describe, expect, it, vi } from "vitest";
 

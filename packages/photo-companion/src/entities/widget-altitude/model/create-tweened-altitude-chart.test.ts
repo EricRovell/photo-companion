@@ -1,5 +1,4 @@
-import { flush } from "solid-js";
-import { createRoot, createSignal } from "solid-js";
+import { createRoot, createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ALTITUDE_WIDGET_CONFIG } from "../config";

@@ -1,7 +1,6 @@
 import { fireEvent, render, within } from "@solidjs/testing-library";
 import { formatTestTime } from "~test";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { degreesFormatter } from "utils/formatters";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 

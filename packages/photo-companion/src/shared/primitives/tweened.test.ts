@@ -1,5 +1,4 @@
-import { flush } from "solid-js";
-import { createRoot, createSignal } from "solid-js";
+import { createRoot, createSignal, flush } from "solid-js";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { circular, createTweened, linear } from "./tweened";

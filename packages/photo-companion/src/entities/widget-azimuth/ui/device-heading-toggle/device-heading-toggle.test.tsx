@@ -1,6 +1,5 @@
 import { cleanup, render, within } from "@solidjs/testing-library";
-import { flush } from "solid-js";
-import { createSignal, Show } from "solid-js";
+import { createSignal, flush, Show } from "solid-js";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { Notifications, notifications } from "~/shared/ui/notifications";

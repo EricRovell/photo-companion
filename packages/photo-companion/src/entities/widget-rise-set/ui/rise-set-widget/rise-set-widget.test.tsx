@@ -1,6 +1,5 @@
 import { render } from "@solidjs/testing-library";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, test, vi } from "vitest";
 
 import { RISE_SET_WIDGET_CONFIG } from "../../config";

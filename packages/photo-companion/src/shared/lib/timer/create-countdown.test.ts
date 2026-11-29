@@ -1,7 +1,6 @@
 import { fireEvent } from "@solidjs/testing-library";
 import { renderHook } from "~test";
-import { flush } from "solid-js";
-import { createSignal } from "solid-js";
+import { createSignal, flush } from "solid-js";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createCountdown } from "./create-countdown";
