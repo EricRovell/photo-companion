@@ -21,15 +21,18 @@ export function Link(props: LinkProps) {
 	);
 
 	const href = () => {
-		if (isNullable(props.query)) {
-			return props.href;
+		const baseHref = props.href;
+		const query = props.query;
+
+		if (typeof baseHref !== "string" || isNullable(query)) {
+			return baseHref;
 		}
 
-		if (isNonEmptyString(props.query)) {
-			return `${props.href}${props.query}`;
+		if (isNonEmptyString(query)) {
+			return `${baseHref}${query}`;
 		}
 
-		return `${props.href}?${props.query.toString()}`;
+		return `${baseHref}?${query.toString()}`;
 	};
 
 	const external = () => typeof props.href === "string" && props.href.includes("://");

@@ -190,13 +190,26 @@ export default tseslint.config(
 			"@typescript-eslint/no-unused-vars": [
 				"error", { "argsIgnorePattern": "_" }
 			],
-			"@typescript-eslint/strict-boolean-expressions": "off",
+			"@typescript-eslint/strict-boolean-expressions": [ "error", { allowNullableBoolean: true } ],
 			"@typescript-eslint/explicit-module-boundary-types": "off",
 			"@typescript-eslint/no-confusing-void-expression": [ "error", {
 				ignoreArrowShorthand: true
 			}],
-			"@typescript-eslint/restrict-template-expressions": "off",
-			"@typescript-eslint/restrict-plus-operands": "off",
+			"@typescript-eslint/restrict-template-expressions": [ "error", {
+				allowAny: false,
+				allowBoolean: true,
+				allowNever: false,
+				allowNullish: false,
+				allowNumber: true,
+				allowRegExp: false
+			}],
+			"@typescript-eslint/restrict-plus-operands": [ "error", {
+				allowAny: false,
+				allowBoolean: false,
+				allowNullish: false,
+				allowNumberAndString: true,
+				allowRegExp: false
+			}],
 			"@typescript-eslint/prefer-for-of": "off",
 			"@stylistic/arrow-spacing": "error",
 			"@stylistic/brace-style": [ "error", "1tbs", { allowSingleLine: true } ],
@@ -236,6 +249,7 @@ export default tseslint.config(
 			"@stylistic/member-delimiter-style": "error",
 			"@stylistic/no-extra-semi": "error",
 			"@stylistic/no-mixed-spaces-and-tabs": "error",
+			"@stylistic/no-multi-spaces": "error",
 			"@stylistic/no-multiple-empty-lines": [ "error", {
 				max: 1,
 				maxBOF: 0,
@@ -309,8 +323,11 @@ export default tseslint.config(
 			"vitest/prefer-called-once": "error",
 			"vitest/prefer-comparison-matcher": "error",
 			"vitest/prefer-equality-matcher": "error",
+			"vitest/prefer-expect-resolves": "error",
 			"vitest/prefer-hooks-on-top": "error",
 			"vitest/prefer-import-in-mock": "error",
+			"vitest/prefer-mock-promise-shorthand": "error",
+			"vitest/prefer-mock-return-shorthand": "error",
 			"vitest/prefer-spy-on": "error",
 			"vitest/prefer-strict-boolean-matchers": "error",
 			"vitest/prefer-strict-equal": "error",

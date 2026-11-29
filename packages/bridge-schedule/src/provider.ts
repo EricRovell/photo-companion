@@ -108,7 +108,7 @@ export function getBridgeState(name: BridgeName, date: DateLike = Date.now(), ig
 		}
 	}
 
-	throw new Error(`The calculations are wrong, there is one opening for ${name} bridge and no result is found at ${date}.`);
+	throw new Error(`The calculations are wrong, there is one opening for ${name} bridge and no result is found at ${String(date)}.`);
 }
 
 /**
@@ -146,7 +146,7 @@ export function getNextBridgeEvent(date: DateLike = Date.now()): BridgeState {
 	}
 
 	if (isNullable(nextEventState)) {
-		throw new Error(`Something is wrong, for the ${date} the next event is ${nextEventState}`);
+		throw new Error(`No upcoming bridge event found at ${String(date)}`);
 	}
 
 	return nextEventState;

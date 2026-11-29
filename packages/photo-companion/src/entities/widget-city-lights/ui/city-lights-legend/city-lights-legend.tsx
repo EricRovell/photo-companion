@@ -39,7 +39,7 @@ export function CityLightsLegend(props: Props) {
 									title={fullDate(event)}
 								>
 									{event.date && props.renderTime
-										? props.renderTime(event.date, event.time, `${event.label}: ${event.time}, ${fullDate(event)}`)
+										? props.renderTime(event.date, event.time, `${event.label}: ${event.time}, ${format().dateShort(event.date)}`)
 										: event.time}
 								</time>
 							</Text>

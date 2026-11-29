@@ -149,7 +149,7 @@ describe("Drawbridges schedule, Saint-Petersburg, Russia", () => {
 
 		for (const entries of Object.values(data.bridges)) {
 			const minutesOpen = entries[0][0] * 60 + entries[0][1];
-			const minutesClose = entries[entries.length - 1][2] * 60 +  entries[entries.length - 1][3];
+			const minutesClose = entries[entries.length - 1][2] * 60 + entries[entries.length - 1][3];
 
 			firstTimeMinutes = Math.min(firstTimeMinutes, minutesOpen);
 			lastTimeMinutes = Math.max(lastTimeMinutes, minutesClose);

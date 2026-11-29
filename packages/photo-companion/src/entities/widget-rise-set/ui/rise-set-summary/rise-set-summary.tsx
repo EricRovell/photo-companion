@@ -1,4 +1,5 @@
 import { createMemo, Show } from "solid-js";
+import { isNonEmptyString } from "utils/validators";
 
 import { useTranslation } from "~/features/translation";
 import { Text } from "~/shared/ui";
@@ -28,7 +29,7 @@ export function RiseSetSummary(props: Props) {
 		? summary().untilSet ? t().RISE_SET.UNTIL_MOONSET : t().RISE_SET.UNTIL_MOONRISE
 		: summary().untilSet ? t().RISE_SET.UNTIL_SUNSET : t().RISE_SET.UNTIL_SUNRISE;
 
-	const describedBy = () => props.status ? props.statusId : undefined;
+	const describedBy = () => isNonEmptyString(props.status) ? props.statusId : undefined;
 
 	return (
 		<div class={styles.summary}>

@@ -3,6 +3,15 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
 	test: {
 		coverage: {
+			exclude: [
+				"**/*.d.ts",
+				"**/*.{test,spec,stories}.{js,ts,tsx}",
+				"**/{test,tests,stories,__mocks__}/**"
+			],
+			include: [
+				"packages/*/src/**/*.{ts,tsx}",
+				"tooling/**/*.js"
+			],
 			provider: "v8",
 			reporter: [ "json", "html" ]
 		},

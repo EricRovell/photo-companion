@@ -120,7 +120,7 @@ function formatRichMessage(
 	}
 
 	if (frames.length !== 1) {
-		throw new Error(`Unclosed translation template tag: ${frames[frames.length - 1]?.name}`);
+		throw new Error(`Unclosed translation template tag: ${frames[frames.length - 1]?.name ?? "unknown"}`);
 	}
 
 	if (textIndex < input.length) {

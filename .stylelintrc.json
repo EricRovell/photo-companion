@@ -11,10 +11,14 @@
 	"reportDescriptionlessDisables": true,
 	"reportInvalidScopeDisables": true,
 	"reportNeedlessDisables": true,
+	"reportUnscopedDisables": true,
 	"overrides": [
 		{
 			"files": [ "**/*.module.css" ],
-			"rules": { "selector-max-id": 0 }
+			"rules": {
+				"selector-max-compound-selectors": 4,
+				"selector-max-id": 0
+			}
 		},
 		{
 			"files": [
@@ -42,6 +46,7 @@
 				"r"
 			]
 		}],
+		"@stylistic/block-closing-brace-empty-line-before": "never",
 		"@stylistic/block-closing-brace-newline-before": "always-multi-line",
 		"@stylistic/block-opening-brace-newline-after": "always-multi-line",
 		"@stylistic/block-opening-brace-space-before": "always",
@@ -59,6 +64,7 @@
 		"@stylistic/number-leading-zero": "always",
 		"@stylistic/number-no-trailing-zeros": true,
 		"@stylistic/selector-combinator-space-after": "always",
-		"@stylistic/selector-combinator-space-before": "always"
+		"@stylistic/selector-combinator-space-before": "always",
+		"@stylistic/selector-list-comma-newline-after": "always"
 	}
 }

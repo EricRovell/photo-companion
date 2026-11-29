@@ -35,7 +35,7 @@ export function formatCityLightsCountdown(milliseconds: number): string {
 export function formatCityLightsEvent(event: LightsNightEvent | undefined, name: LightsEventName, options: EventFormatOptions): CityLightsEventData {
 	let range: null | string = null;
 
-	if (event?.uncertaintyMinutes) {
+	if (event && event.uncertaintyMinutes > 0) {
 		const start = event.windowStart;
 		const end = event.windowEnd;
 		const describe = (time: number) => `${options.formatTime(time)}${isSameDay(start, end) ? "" : ` (${options.formatDay(time)})`}`;

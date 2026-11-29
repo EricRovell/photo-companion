@@ -32,7 +32,7 @@ function RiseSetEvent(props: EventProps) {
 				variant="heading-s"
 			>
 				{props.event.date && props.renderTime
-					? props.renderTime(props.event.date, props.event.time, `${props.event.label}: ${props.event.time}, ${fullDate()}`)
+					? props.renderTime(props.event.date, props.event.time, `${props.event.label}: ${props.event.time}, ${format().dateShort(props.event.date)}`)
 					: props.event.time}
 			</Text>
 			<span class={styles.day} data-event-day title={fullDate()}>

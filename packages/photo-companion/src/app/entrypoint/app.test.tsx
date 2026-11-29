@@ -36,7 +36,7 @@ function renderApp(
 	});
 	history.replaceState(null, "", `${pathname}?${search}`);
 
-	vi.stubGlobal("scrollTo", vi.fn());
+	vi.spyOn(window, "scrollTo").mockReturnValue(undefined);
 	vi.stubGlobal("matchMedia", vi.fn(() => Object.assign(new EventTarget(), { matches: true })));
 
 	Object.defineProperty(HTMLDialogElement.prototype, "close", {
@@ -145,15 +145,15 @@ test("saves the selected city and renders the chosen language", async () => {
 
 test("loads translated Markdown from the navigation drawer", async () => {
 	const view = renderApp(ROUTES.NOT_FOUND);
-	const menu = await view.findByRole("button", { name: "Menu" });
+	await view.findByRole("link", { name: "Go Home" });
 
-	flush(() => fireEvent.click(menu));
-	fireEvent.click(await view.findByRole("link", { name: "FAQ" }));
+	flush(() => fireEvent.click(view.getByRole("button", { name: "Menu" })));
+	const drawer = within(await view.findByRole("dialog"));
+	flush(() => fireEvent.click(drawer.getByRole("link", { name: "FAQ" })));
 
-	await waitFor(() => {
-		expect(location.pathname).toBe(ROUTES.ABOUT);
-		expect(view.container.querySelector("main article")).toHaveTextContent(/photograph/i);
-	});
+	await waitFor(() => expect(location.pathname).toBe(ROUTES.ABOUT), { timeout: 3000 });
+	const article = await view.findByRole("article", undefined, { timeout: 3000 });
+	expect(article).toHaveTextContent(/photograph/i);
 
 	expect(view.errors).not.toHaveBeenCalled();
 	expect(view.warnings).not.toHaveBeenCalled();

@@ -7,6 +7,8 @@ treatConfigHintsAsErrors: true
 treatTagHintsAsErrors: true
 
 workspaces:
+  packages/bridge-schedule:
+    includeEntryExports: true
   packages/photo-companion:
     entry:
       # This file is passed to esbuild through a computed path in the Vite plugin.
@@ -17,3 +19,5 @@ workspaces:
       - "src/**/*.{mdx,ts,tsx}"
       - "plugins/**/*.ts"
       - ".storybook/*.{ts,tsx}"
+  packages/versioned-local-storage:
+    includeEntryExports: true

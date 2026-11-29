@@ -111,7 +111,7 @@ describe("service worker navigation", () => {
 
 		const recovered = await fetchRequest(request).response;
 
-		expect(await recovered?.text()).toBe("Updated page");
+		await expect(recovered?.text()).resolves.toBe("Updated page");
 		expect(fetchResponse).toHaveBeenCalledTimes(2);
 		expect(cache.put).not.toHaveBeenCalled();
 		expect(cache.match).not.toHaveBeenCalled();
@@ -126,7 +126,7 @@ describe("service worker navigation", () => {
 			const request = navigation(path);
 			const response = await fetchRequest(request).response;
 			expect(response?.headers.get("Content-Type")).toBe("text/html; charset=utf-8");
-			expect(await response?.text()).toBe(SHELL);
+			await expect(response?.text()).resolves.toBe(SHELL);
 			expect(fetchResponse).toHaveBeenCalledWith(request);
 		}
 	});
@@ -161,10 +161,10 @@ describe("service worker asset caching", () => {
 		fetchResponse.mockResolvedValueOnce(healthy);
 
 		const first = fetchRequest(request);
-		expect(await first.response).toBe(healthy);
+		await expect(first.response).resolves.toBe(healthy);
 		await first.waitUntil.mock.calls.at(0)?.[0];
 		const cached = await fetchRequest(request).response;
-		expect(await cached?.text()).toBe("export {};");
+		await expect(cached?.text()).resolves.toBe("export {};");
 		expect(fetchResponse).toHaveBeenCalledOnce();
 	});
 
@@ -179,7 +179,7 @@ describe("service worker asset caching", () => {
 			.mockResolvedValueOnce(scriptResponse());
 
 		expect((await fetchRequest(assetRequest()).response)?.status).toBe(503);
-		expect(await fetchRequest(assetRequest()).response).toBe(fallback);
+		await expect(fetchRequest(assetRequest()).response).resolves.toBe(fallback);
 		expect(cache.put).not.toHaveBeenCalled();
 		expect((await fetchRequest(assetRequest()).response)?.status).toBe(200);
 		expect(cache.put).toHaveBeenCalledOnce();
@@ -191,7 +191,9 @@ describe("service worker asset caching", () => {
 		cacheStorage.open.mockRejectedValueOnce(new Error("Cache unavailable"));
 		cache.match.mockRejectedValueOnce(new Error("Cache read failed"));
 
-		fetchResponse.mockImplementation(() => Promise.resolve(scriptResponse()));
+		fetchResponse
+			.mockResolvedValueOnce(scriptResponse())
+			.mockResolvedValueOnce(scriptResponse());
 
 		expect((await fetchRequest(assetRequest()).response)?.status).toBe(200);
 		expect((await fetchRequest(assetRequest()).response)?.status).toBe(200);
@@ -204,12 +206,14 @@ describe("service worker asset caching", () => {
 		const healthy = scriptResponse();
 
 		let failWrite: (error: Error) => void = () => undefined;
+		const writePromise = new Promise<void>((_resolve, reject) => { failWrite = reject; });
 
-		cache.put.mockImplementationOnce(() => new Promise((_resolve, reject) => { failWrite = reject; }));
+		cache.put.mockReturnValueOnce(writePromise);
 		fetchResponse.mockResolvedValueOnce(healthy);
 
 		const load = fetchRequest(assetRequest());
-		expect(await load.response).toBe(healthy);
+		await expect(load.response).resolves.toBe(healthy);
+		expect(cache.put).toHaveBeenCalledOnce();
 		expect(load.waitUntil).toHaveBeenCalledOnce();
 		failWrite(new Error("Cache quota exceeded"));
 		await expect(load.waitUntil.mock.calls.at(0)?.[0]).resolves.toBeUndefined();
