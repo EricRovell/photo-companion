@@ -55,18 +55,15 @@ export function getContactStages(
 	}
 
 	stages.push({
-		contact:
-		event.peak,
-		label:
-		maximumLabel,
+		contact: event.peak,
+		label: maximumLabel,
 		position: "peak"
 	});
 
 	if (!isNullable(event.totalEnd)) {
 		stages.push({
 			code: "U3",
-			contact:
-			event.totalEnd,
+			contact: event.totalEnd,
 			label: labels.TOTAL_END,
 			position: "end"
 		});

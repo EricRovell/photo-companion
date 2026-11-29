@@ -196,6 +196,20 @@ export default tseslint.config(
 			}],
 			"@stylistic/indent": [ "error", "tab", { SwitchCase: 1, tabLength: 2 } ],
 			"@stylistic/keyword-spacing": "error",
+			"@stylistic/list-style": [ "error", {
+				overrides: {
+					"()": "off",
+					"<>": "off",
+					"[]": "off",
+					"{}": "off",
+					ObjectExpression: {
+						singleLine: {
+							maxItems: 1,
+							spacing: "always"
+						}
+					}
+				}
+			}],
 			"@stylistic/member-delimiter-style": "error",
 			"@stylistic/no-extra-semi": "error",
 			"@stylistic/no-mixed-spaces-and-tabs": "error",
@@ -205,14 +219,6 @@ export default tseslint.config(
 				maxEOF: 0
 			}],
 			"@stylistic/no-trailing-spaces": "error",
-			"@stylistic/object-curly-newline": [ "error", {
-				ObjectExpression: {
-					minProperties: 2,
-					multiline: true,
-					consistent: true
-				}
-			}],
-			"@stylistic/object-property-newline": "error",
 			"@stylistic/padding-line-between-statements": [
 				"error",
 				{
@@ -228,6 +234,12 @@ export default tseslint.config(
 			],
 			"@stylistic/quotes": [ "error", "double" ],
 			"@stylistic/semi": [ "error", "always" ],
+			"@stylistic/space-before-blocks": [ "error", {
+				classes: "always",
+				functions: "off",
+				keywords: "off",
+				modules: "off"
+			}],
 			"@stylistic/space-infix-ops": "error",
 			"@stylistic/type-annotation-spacing": "error",
 			"@stylistic/type-generic-spacing": "error",
