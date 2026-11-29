@@ -6,7 +6,8 @@ export default defineConfig({
 			exclude: [
 				"**/*.d.ts",
 				"**/*.{test,spec,stories}.{js,ts,tsx}",
-				"**/{test,tests,stories,__mocks__}/**"
+				"**/{test,tests,stories,__mocks__}/**",
+				"tooling/eslint/config/**"
 			],
 			include: [
 				"packages/*/src/**/*.{ts,tsx}",

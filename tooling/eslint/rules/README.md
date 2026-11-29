@@ -16,7 +16,7 @@ For example, with the default 65-column limit:
 </Text>
 ```
 
-Configure the rule in [eslint.config.js](../../../eslint.config.js):
+Set the rule options in [formatting.js](../config/formatting.js).
 
 ```js
 "jsx/wrap-props": [ "error", { maxWidth: 65, tabWidth: 2 } ]

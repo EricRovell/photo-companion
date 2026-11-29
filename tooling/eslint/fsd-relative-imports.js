@@ -3,7 +3,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import relativeImportsWithinSlice from "./rules/relative-imports-within-slice.js";
+import { relativeImportsWithinSlice } from "./rules/index.js";
 
 const FSD_SOURCE_ROOT = "packages/photo-companion/src";
 const FSD_SOURCE_ROOT_URL = new URL("../../packages/photo-companion/src/", import.meta.url);
@@ -15,7 +15,7 @@ const fsdPlugin = {
 	}
 };
 
-/** @type {import("typescript-eslint").ConfigWithExtends[]} */
+/** @type {import("eslint/config").Config[]} */
 const relativeImportRules = FSD_SLICED_LAYERS.flatMap(layer => {
 	const layerDirectory = new URL(`./${layer}/`, FSD_SOURCE_ROOT_URL);
 
@@ -40,7 +40,7 @@ const relativeImportRules = FSD_SLICED_LAYERS.flatMap(layer => {
 		}));
 });
 
-/** @type {import("typescript-eslint").ConfigWithExtends[]} */
+/** @type {import("eslint/config").Config[]} */
 const relativeImportsWithinSlices = [
 	{
 		name: "fsd/plugin",
