@@ -27,7 +27,7 @@
 	"scripts": {
 		"build": "node scripts/clean-dist.js && node esbuild.js && pnpm build:types",
 		"build:types": "tsc -p tsconfig.json",
-		"lint:types": "tsc -p tsconfig.json --noEmit",
+		"lint:types": "tsc -p tsconfig.json --noEmit && tsc --noEmit -p tsconfig.test.json",
 		"test": "vitest run"
 	},
 	"dependencies": {

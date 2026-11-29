@@ -37,7 +37,7 @@ describe("altitude state updates", () => {
 		expect(state.range()).toBe(firstRange);
 		expect(state.getAltitude("sun")).toBe(-30);
 		expect(state.cursorX()).toBeGreaterThan(firstX);
-		expect(getPosition).toHaveBeenCalledTimes(1);
+		expect(getPosition).toHaveBeenCalledOnce();
 		setLatitude(60);
 		flush();
 		expect(state.series()).not.toBe(firstSeries);

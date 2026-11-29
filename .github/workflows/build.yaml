@@ -13,6 +13,11 @@ jobs:
       - name: checkout
         uses: actions/checkout@v6
 
+      - name: Lint GitHub Actions workflows
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 

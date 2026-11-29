@@ -59,13 +59,13 @@ describe("useClock", () => {
 
 		expect(vi.getTimerCount()).toBe(1);
 		expect(result.throttled.getTimestamp).toBe(result.peer.getTimestamp);
-		expect(calculate).toHaveBeenCalledTimes(1);
+		expect(calculate).toHaveBeenCalledOnce();
 
 		vi.advanceTimersByTime(14_999);
 		flush();
 		expect(result.clock.getTimestamp()).toBe(NOW + 14_000);
 		expect(result.throttled.getTimestamp()).toBe(NOW);
-		expect(calculate).toHaveBeenCalledTimes(1);
+		expect(calculate).toHaveBeenCalledOnce();
 
 		vi.advanceTimersByTime(1);
 		flush();

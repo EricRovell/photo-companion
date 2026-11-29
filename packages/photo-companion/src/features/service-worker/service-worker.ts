@@ -78,7 +78,14 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("message", event => {
-	if (event.data?.action === "skipWaiting") {
+	const message: unknown = event.data;
+
+	if ((
+		typeof message === "object" &&
+		message !== null
+		&& "action" in message &&
+		message.action === "skipWaiting"
+	)) {
 		event.waitUntil(self.skipWaiting());
 	}
 });

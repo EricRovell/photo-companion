@@ -128,7 +128,9 @@ export function createInputDatetimeModel(options: CreateInputDatetimeModelOption
 		disabled: options.disabled,
 		onDatetimeChange: options.onDatetimeChange,
 		setDate,
-		setPendingValue: value => pendingValue = value
+		setPendingValue: value => {
+			pendingValue = value;
+		}
 	});
 
 	const handleKeyDown: JSX.EventHandlerUnion<HTMLDivElement, KeyboardEvent> = (event) => {

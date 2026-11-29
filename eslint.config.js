@@ -16,6 +16,10 @@ import returnObjectNewline from "./tooling/eslint/rules/return-object-newline.js
 
 export default tseslint.config(
 	{
+		linterOptions: {
+			reportUnusedDisableDirectives: "error",
+			reportUnusedInlineConfigs: "error"
+		},
 		rules: {
 			...eslint.configs.recommended.rules,
 			"array-callback-return": "error",
@@ -26,9 +30,11 @@ export default tseslint.config(
 			"no-loop-func": "error",
 			"no-new-func": "error",
 			"no-promise-executor-return": "error",
+			"no-return-assign": [ "error", "always" ],
 			"no-template-curly-in-string": "error",
 			"no-unmodified-loop-condition": "error",
-			"no-unreachable-loop": "error"
+			"no-unreachable-loop": "error",
+			"no-unsafe-optional-chaining": [ "error", { disallowArithmeticOperators: true } ]
 		}
 	},
 	...tseslint.configs.strictTypeChecked,
@@ -174,15 +180,13 @@ export default tseslint.config(
 			"perfectionist/sort-union-types": "error",
 			"no-self-assign": "off",
 			"no-console": [ "error", { "allow": [ "warn", "error" ] }],
+			"no-unused-private-class-members": "off",
 			"@typescript-eslint/consistent-type-exports": "error",
 			"@typescript-eslint/consistent-type-imports": "error",
 			"@typescript-eslint/no-import-type-side-effects": "error",
 			"@typescript-eslint/require-array-sort-compare": "error",
 			"@typescript-eslint/switch-exhaustiveness-check": "error",
-			"@typescript-eslint/no-unsafe-assignment": "off",
-			"@typescript-eslint/no-unsafe-call": "off",
-			"@typescript-eslint/no-unsafe-argument": "off",
-			"@typescript-eslint/no-unsafe-member-access": "off",
+			"@typescript-eslint/no-unused-private-class-members": "error",
 			"@typescript-eslint/no-unused-vars": [
 				"error", { "argsIgnorePattern": "_" }
 			],
@@ -192,7 +196,6 @@ export default tseslint.config(
 				ignoreArrowShorthand: true
 			}],
 			"@typescript-eslint/restrict-template-expressions": "off",
-			"@typescript-eslint/no-unsafe-return": "off",
 			"@typescript-eslint/restrict-plus-operands": "off",
 			"@typescript-eslint/prefer-for-of": "off",
 			"@stylistic/arrow-spacing": "error",
@@ -213,11 +216,20 @@ export default tseslint.config(
 					"<>": "off",
 					"[]": "off",
 					"{}": "off",
+					ExportNamedDeclaration: {
+						singleLine: { spacing: "always" }
+					},
+					ImportDeclaration: {
+						singleLine: { spacing: "always" }
+					},
 					ObjectExpression: {
 						singleLine: {
 							maxItems: 1,
 							spacing: "always"
 						}
+					},
+					ObjectPattern: {
+						singleLine: { spacing: "always" }
 					}
 				}
 			}],
@@ -245,6 +257,7 @@ export default tseslint.config(
 			],
 			"@stylistic/quotes": [ "error", "double" ],
 			"@stylistic/semi": [ "error", "always" ],
+			"@stylistic/semi-spacing": "error",
 			"@stylistic/space-before-blocks": [ "error", {
 				classes: "always",
 				functions: "off",
@@ -252,6 +265,7 @@ export default tseslint.config(
 				modules: "off"
 			}],
 			"@stylistic/space-infix-ops": "error",
+			"@stylistic/switch-colon-spacing": "error",
 			"@stylistic/type-annotation-spacing": "error",
 			"@stylistic/type-generic-spacing": "error",
 			"format/return-object-newline": "error",
@@ -261,6 +275,18 @@ export default tseslint.config(
 		}
 	},
 	...relativeImportsWithinSlices,
+	{
+		files: [ "packages/photo-companion/src/shared/**/*.{ts,tsx}" ],
+		ignores: [ "**/*.{test,spec,stories}.{ts,tsx}" ],
+		rules: {
+			"@typescript-eslint/no-restricted-imports": [ "error", {
+				patterns: [{
+					regex: "^~/(app|entities|features|pages|stories|widgets)(/|$)",
+					message: "Shared modules may only depend on other shared modules within the app."
+				}]
+			}]
+		}
+	},
 	{
 		files: [ "**/*.{test,spec}.{js,jsx,ts,tsx}" ],
 		...vitest.configs.recommended,
@@ -273,21 +299,25 @@ export default tseslint.config(
 			"vitest/hoisted-apis-on-top": "error",
 			"vitest/no-alias-methods": "error",
 			"vitest/no-conditional-tests": "error",
+			"vitest/no-done-callback": "error",
 			"vitest/no-duplicate-hooks": "error",
 			"vitest/no-test-return-statement": "error",
 			"vitest/padding-around-after-each-blocks": "error",
 			"vitest/padding-around-before-each-blocks": "error",
 			"vitest/padding-around-describe-blocks": "error",
 			"vitest/padding-around-test-blocks": "error",
+			"vitest/prefer-called-once": "error",
 			"vitest/prefer-comparison-matcher": "error",
 			"vitest/prefer-equality-matcher": "error",
 			"vitest/prefer-hooks-on-top": "error",
 			"vitest/prefer-import-in-mock": "error",
 			"vitest/prefer-spy-on": "error",
+			"vitest/prefer-strict-boolean-matchers": "error",
 			"vitest/prefer-strict-equal": "error",
 			"vitest/prefer-to-have-length": "error",
 			"vitest/prefer-vi-mocked": "error",
-			"vitest/require-awaited-expect-poll": "error"
+			"vitest/require-awaited-expect-poll": "error",
+			"vitest/require-to-throw-message": "error"
 		}
 	},
 	{
@@ -305,6 +335,8 @@ export default tseslint.config(
 			"@stylistic/jsx-curly-spacing": "error",
 			"@stylistic/jsx-equals-spacing": "error",
 			"@stylistic/jsx-quotes": [ "error", "prefer-double" ],
+			"@stylistic/jsx-shorthand-boolean": "error",
+			"@stylistic/jsx-shorthand-fragment": "error",
 			"@stylistic/jsx-tag-spacing": [ "error", {
 				afterOpening: "never",
 				beforeClosing: "never",

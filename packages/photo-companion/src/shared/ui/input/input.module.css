@@ -41,7 +41,7 @@
 	}
 
 	&[type="number"] {
-		/* stylelint-disable-next-line property-no-vendor-prefix */
+		/* stylelint-disable-next-line property-no-vendor-prefix -- Hide the number input controls in Firefox. */
 		-moz-appearance: textfield;
 		appearance: textfield;
 	}

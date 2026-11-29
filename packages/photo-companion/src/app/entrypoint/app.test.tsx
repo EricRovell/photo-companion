@@ -125,7 +125,7 @@ test("saves the selected city and renders the chosen language", async () => {
 	flush(() => fireEvent.click(view.getByLabelText("Moscow, Russia")));
 	flush(() => fireEvent.click(save));
 
-	expect(JSON.parse(localStorage.getItem("settings:4") ?? "null").city).toBe("MOSCOW");
+	expect(JSON.parse(localStorage.getItem("settings:4") ?? "null")).toHaveProperty("city", "MOSCOW");
 
 	flush(() => fireEvent.click(view.getByLabelText("Русский")));
 	fireEvent.click(save);

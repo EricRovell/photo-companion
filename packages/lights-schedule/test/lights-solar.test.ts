@@ -133,10 +133,12 @@ describe("Solar illumination estimate", () => {
 			timestamp: schedule.LIGHTS_START
 		});
 
+		const timestampMatcher: unknown = expect.any(Number);
+
 		expect(provider.getStateByDate(afterSwitchOn)).toStrictEqual({
 			event: "LIGHTS_END",
 			lights: true,
-			timestamp: expect.any(Number)
+			timestamp: timestampMatcher
 		});
 	});
 

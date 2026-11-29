@@ -3,6 +3,9 @@
 rules:
   cycles: error
 
+treatConfigHintsAsErrors: true
+treatTagHintsAsErrors: true
+
 workspaces:
   packages/photo-companion:
     entry:

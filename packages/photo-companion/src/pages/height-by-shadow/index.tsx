@@ -6,7 +6,7 @@ import { Text } from "~/shared/ui";
 import { IconShadow } from "~/shared/ui/icons";
 
 import { FormProvider, useForm } from "./height-by-shadow.context";
-import { Error } from "./ui/error/error";
+import { Error, type ErrorKey } from "./ui/error/error";
 import { Form } from "./ui/form/form";
 import { calcOutput, Output } from "./ui/output/output";
 
@@ -44,7 +44,7 @@ function Calculator() {
 			return [];
 		}
 
-		const errors: string[] = [];
+		const errors: ErrorKey[] = [];
 
 		if (output.length === 0) {
 			errors.push("SUN_AZIMUTH_NOT_VISIBLE");

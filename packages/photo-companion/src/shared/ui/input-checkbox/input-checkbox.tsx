@@ -70,7 +70,9 @@ export function InputCheckbox(allProps: InputCheckboxProps) {
 			<input
 				checked={checked()}
 				class={[ styles.input, props.classes?.input ]}
-				ref={el => inputRef = el}
+				ref={el => {
+					inputRef = el;
+				}}
 				type="checkbox"
 				{...rest}
 			/>

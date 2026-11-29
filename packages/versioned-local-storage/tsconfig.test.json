@@ -4,10 +4,7 @@
 		"module": "ESNext",
 		"esModuleInterop": true,
 		"moduleResolution": "bundler",
-		"strict": true,
-		"types": [
-			"vitest/happy-dom"
-		]
+		"strict": true
 	},
 	"include": [
 		"./src/**/*.ts",

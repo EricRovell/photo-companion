@@ -523,7 +523,7 @@ describe("notifications", () => {
 	it("expires collapsed notifications one at a time while covered countdowns stay paused", () => {
 		const { animations } = mockCountdownAnimations();
 		const view = setup();
-		const dismissed = vi.fn();
+		const dismissed = vi.fn<(title: string) => void>();
 
 		for (const title of [ "First", "Second", "Third" ]) {
 			view.center.show({
@@ -837,7 +837,7 @@ describe("notifications", () => {
 		});
 
 		view.center.update(id, { description: "Updated" });
-		expect(cleanup).toHaveBeenCalledTimes(1);
+		expect(cleanup).toHaveBeenCalledOnce();
 
 		view.center.dismiss(id);
 		vi.advanceTimersByTime(400);
