@@ -19,6 +19,7 @@
 				"r"
 			]
 		}],
+		"@stylistic/declaration-block-single-line-max-declarations": 1,
 		"@stylistic/indentation": "tab",
 		"@stylistic/color-hex-case": "upper"
 	}
