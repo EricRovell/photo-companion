@@ -1,3 +1,3 @@
-export { default as jsxWrapProps } from "./jsx-wrap-props.js";
-export { default as relativeImportsWithinSlice } from "./relative-imports-within-slice.js";
-export { default as returnObjectNewline } from "./return-object-newline.js";
+export { jsxWrapProps } from "./jsx-wrap-props/index.js";
+export { relativeImportsWithinSlice } from "./relative-imports-within-slice/index.js";
+export { returnObjectNewline } from "./return-object-newline/index.js";
