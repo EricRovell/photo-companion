@@ -53,5 +53,6 @@ test("checks indentation after the Markdown prefix of an indented code block", (
 	]);
 
 	expect(status).toBe(1);
-	expect(stderr.trim()).toBe("stdin:5:5 error code-block-tab-indentation Use tabs for code block indentation");
+	expect(stderr).toContain("stdin:3 error MD046/code-block-style");
+	expect(stderr).toContain("stdin:5:5 error code-block-tab-indentation Use tabs for code block indentation");
 });

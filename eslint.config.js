@@ -19,8 +19,12 @@ export default tseslint.config(
 		rules: {
 			...eslint.configs.recommended.rules,
 			"array-callback-return": "error",
+			"default-case-last": "error",
 			"eqeqeq": "error",
 			"no-duplicate-imports": [ "error", { allowSeparateTypeImports: true } ],
+			"no-eval": "error",
+			"no-loop-func": "error",
+			"no-new-func": "error",
 			"no-promise-executor-return": "error",
 			"no-template-curly-in-string": "error",
 			"no-unmodified-loop-condition": "error",
@@ -76,12 +80,9 @@ export default tseslint.config(
 					jsx: true
 				},
 				project: [
-					"./tsconfig.base.json",
 					"./tsconfig.eslint.json",
 					"./tsconfig.node.json",
-					"./packages/**/tsconfig.json",
-					"./packages/**/.storybook/tsconfig.json",
-					"./packages/**/tsconfig.test.json",
+					"./tsconfig.base.json"
 				],
 				tsconfigRootDir: import.meta.dirname,
 				ecmaVersion: "latest"
@@ -89,12 +90,31 @@ export default tseslint.config(
 		}
 	},
 	{
+		files: [ "packages/*/src/**/*.{ts,tsx}", "packages/*/.storybook/**/*.{ts,tsx}" ],
+		languageOptions: { parserOptions: { project: true } }
+	},
+	{
+		files: [
+			"packages/*/test/**/*.{ts,tsx}",
+			"packages/*/src/**/*.{test,spec}.{ts,tsx}"
+		],
+		languageOptions: { parserOptions: { project: [ "./packages/*/tsconfig.test.json" ] } }
+	},
+	{
+		files: [
+			"packages/photo-companion/vite.config.ts",
+			"packages/photo-companion/vitest.config.ts",
+			"packages/photo-companion/plugins/*.ts"
+		],
+		languageOptions: { parserOptions: { project: "./packages/photo-companion/tsconfig.node.json" } }
+	},
+	{
 		files: [ "**/*.{ts,tsx}" ],
 		plugins: {
 			"solid": solid.configs["flat/typescript"].plugins.solid
 		},
-		rules: { ...solid.configs["flat/typescript"].rules, ...solid.configs.v2.rules },
-		settings: solid.configs.v2.settings,
+		rules: { ...solid.configs["flat/typescript"].rules, ...solid.configs["v2-strict"].rules },
+		settings: solid.configs["v2-strict"].settings,
 		languageOptions: {
 			parser: tseslint.parser
 		}
@@ -106,18 +126,6 @@ export default tseslint.config(
 			"@typescript-eslint": tseslint.plugin,
 			format: { rules: { "return-object-newline": returnObjectNewline } },
 			perfectionist: perfectionist
-		},
-		languageOptions: {
-			parser: tseslint.parser,
-			parserOptions: {
-				project: [
-					"./tsconfig.base.json",
-					"./tsconfig.node.json",
-					"./packages/**/tsconfig.json",
-					"./packages/**/.storybook/tsconfig.json",
-					"./packages/**/tsconfig.test.json"
-				]
-			},
 		},
 		rules: {
 			"perfectionist/sort-array-includes": "error",
@@ -188,13 +196,16 @@ export default tseslint.config(
 			"@typescript-eslint/restrict-plus-operands": "off",
 			"@typescript-eslint/prefer-for-of": "off",
 			"@stylistic/arrow-spacing": "error",
+			"@stylistic/brace-style": [ "error", "1tbs", { allowSingleLine: true } ],
 			"@stylistic/comma-dangle": [ "error", {
 				arrays: "never",
 				objects: "never",
 				imports: "never",
 				exports: "never"
 			}],
+			"@stylistic/eol-last": [ "error", "always" ],
 			"@stylistic/indent": [ "error", "tab", { SwitchCase: 1, tabLength: 2 } ],
+			"@stylistic/key-spacing": "error",
 			"@stylistic/keyword-spacing": "error",
 			"@stylistic/list-style": [ "error", {
 				overrides: {
@@ -260,19 +271,16 @@ export default tseslint.config(
 			"vitest/consistent-test-it": "error",
 			"vitest/consistent-vitest-vi": "error",
 			"vitest/hoisted-apis-on-top": "error",
+			"vitest/no-alias-methods": "error",
 			"vitest/no-conditional-tests": "error",
 			"vitest/no-duplicate-hooks": "error",
-			"vitest/no-restricted-matchers": [ "error", {
-				"not.toBeCalledTimes": "Use not.toHaveBeenCalledTimes().",
-				"not.toBeCalledWith": "Use not.toHaveBeenCalledWith().",
-				toBeCalledTimes: "Use toHaveBeenCalledTimes().",
-				toBeCalledWith: "Use toHaveBeenCalledWith()."
-			} ],
 			"vitest/no-test-return-statement": "error",
 			"vitest/padding-around-after-each-blocks": "error",
 			"vitest/padding-around-before-each-blocks": "error",
 			"vitest/padding-around-describe-blocks": "error",
 			"vitest/padding-around-test-blocks": "error",
+			"vitest/prefer-comparison-matcher": "error",
+			"vitest/prefer-equality-matcher": "error",
 			"vitest/prefer-hooks-on-top": "error",
 			"vitest/prefer-import-in-mock": "error",
 			"vitest/prefer-spy-on": "error",
@@ -297,6 +305,12 @@ export default tseslint.config(
 			"@stylistic/jsx-curly-spacing": "error",
 			"@stylistic/jsx-equals-spacing": "error",
 			"@stylistic/jsx-quotes": [ "error", "prefer-double" ],
+			"@stylistic/jsx-tag-spacing": [ "error", {
+				afterOpening: "never",
+				beforeClosing: "never",
+				beforeSelfClosing: "always",
+				closingSlash: "never"
+			}],
 			"jsx/wrap-props": [ "error", { maxWidth: 65, tabWidth: 2 } ]
 		}
 	}

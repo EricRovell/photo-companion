@@ -179,6 +179,8 @@ export const createNotificationCard = ({
 
 			return closing ? buttons[buttons.length - 1] : buttons[0];
 		}
+
+		return undefined;
 	};
 
 	const leave = (onRemove: () => void) => {

@@ -13,10 +13,10 @@ export function TimelineEventEmpty() {
 		>
 			<div class={styles.icon} data-event-icon>
 				<svg fill="currentcolor" viewBox="0 0 256 256">
-					<rect fill="none" height="256" width="256"/>
-					<circle cx="128" cy="128" r="12"/>
-					<circle cx="196" cy="128" r="12"/>
-					<circle cx="60" cy="128" r="12"/>
+					<rect fill="none" height="256" width="256" />
+					<circle cx="128" cy="128" r="12" />
+					<circle cx="196" cy="128" r="12" />
+					<circle cx="60" cy="128" r="12" />
 				</svg>
 			</div>
 			<article>

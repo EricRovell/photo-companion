@@ -6,9 +6,13 @@ customRules:
   - ./tooling/markdownlint/code-block-tab-indentation.js
 
 config:
+  code-block-style:
+    style: fenced
   no-hard-tabs:
     code_blocks: false
   line-length: false
+  table-column-style:
+    style: compact
 
 overrides:
   - filter:

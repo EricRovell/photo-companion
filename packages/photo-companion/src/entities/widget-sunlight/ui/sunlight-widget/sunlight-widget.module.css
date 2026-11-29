@@ -72,4 +72,3 @@
 	color: var(--color-text);
 	font-size: clamp(var(--font-size-2), 5cqi, var(--font-size-6));
 }
-

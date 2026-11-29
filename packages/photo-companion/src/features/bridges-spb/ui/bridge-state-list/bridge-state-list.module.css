@@ -1,10 +1,9 @@
-.entry-list {
-	/* TODO: think why base class override this */
-	display: grid !important;
+div.entry-list {
+	display: grid;
 	grid-template-columns: 1fr 2fr;
 	gap: var(--space-2);
-	place-content: start !important;
-	align-items: start !important;
+	place-content: start;
+	align-items: start;
 
 	dt {
 		text-align: left;

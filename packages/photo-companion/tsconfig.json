@@ -21,6 +21,7 @@
 			"@testing-library/jest-dom/vitest"
 		],
 		"strict": true,
+		"noImplicitReturns": true,
 		"noUnusedLocals": true,
 		"noUnusedParameters": true,
 		"noFallthroughCasesInSwitch": true,

@@ -14,7 +14,7 @@ export function validate(model: Model): Record<FormKey, boolean> {
 		latitude_direction: false,
 		length_shadow: !isNonNegativeNumber(model.length_shadow),
 		level_object: !isNonNegativeNumber(model.level_object),
-		level_shadow:  !isNonNegativeNumber(model.level_shadow),
+		level_shadow: !isNonNegativeNumber(model.level_shadow),
 		longitude: (
 			!isNonEmptyArray(model.longitude) ||
 			!isWithinRange(model.longitude[0], 0, 180) ||

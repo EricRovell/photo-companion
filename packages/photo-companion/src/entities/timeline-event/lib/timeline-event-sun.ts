@@ -27,6 +27,17 @@ export function sunEventComponent(
 		case "GOLDEN_HOUR_END_DUSK":
 		case "BLUE_HOUR_END_DUSK":
 			break;
+		case "ASTRONOMICAL_DAWN":
+		case "ASTRONOMICAL_DUSK":
+		case "BLUE_HOUR_START_DUSK":
+		case "CIVIL_DAWN":
+		case "CIVIL_DUSK":
+		case "GOLDEN_HOUR_END_DAWN":
+		case "GOLDEN_HOUR_START_DAWN":
+		case "GOLDEN_HOUR_START_DUSK":
+		case "NADIR":
+		case "NAUTICAL_DAWN":
+		case "NAUTICAL_DUSK":
 		default:
 			message = t.SUN_TIMES[`${event.name}_TITLE`];
 	}

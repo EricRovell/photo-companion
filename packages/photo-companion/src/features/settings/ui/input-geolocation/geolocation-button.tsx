@@ -28,6 +28,7 @@ export function GeolocationButton() {
 			case 1: return t().ERRORS.GEOLOCATION_PERMISSION_DENIED;
 			case 2: return t().ERRORS.GEOLOCATION_POSITION_UNAVAILABLE;
 			case 3: return t().ERRORS.GEOLOCATION_TIMEOUT;
+			case undefined:
 			default: return "";
 		}
 	};
