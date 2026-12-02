@@ -1,7 +1,7 @@
-import { createMemo, createUniqueId, Show } from "solid-js";
+import { createMemo, createUniqueId } from "solid-js";
 import { isNullable } from "utils/validators";
 
-import { EclipseGraphFrame } from "~/entities/eclipse";
+import { EclipseGraphFrame, EclipseTrack } from "~/entities/eclipse";
 import { useTranslation } from "~/features/translation";
 
 import { GRAPH_CONFIG } from "../../config";
@@ -27,9 +27,9 @@ export function LunarEclipseGraph(props: LunarEclipseGraphProps) {
 			altitudeTicks={GRAPH_CONFIG.altitudeTicks}
 			azimuthTicks={GRAPH_CONFIG.azimuthTicks}
 			centerAltitude={props.state.shadow.altitude}
-			class={styles.graph}
 			description={t().LUNAR_ECLIPSE.GRAPH_DESCRIPTION}
 			horizonLabel={t().ECLIPSE.HORIZON}
+			majorTickInterval={GRAPH_CONFIG.majorTickInterval}
 			title={t().LUNAR_ECLIPSE.GRAPH_TITLE}
 			viewAltitudeRadius={GRAPH_CONFIG.viewAltitudeRadius}
 			viewAzimuthRadius={GRAPH_CONFIG.viewAzimuthRadius}
@@ -60,14 +60,7 @@ export function LunarEclipseGraph(props: LunarEclipseGraphProps) {
 				class={styles.umbra}
 				r={props.state.shadow.umbraAngularRadius}
 			/>
-			<Show keyed when={track()}>
-				{path => <path
-					aria-hidden="true"
-					class={styles.track}
-					d={path}
-					data-eclipse-track
-				/>}
-			</Show>
+			<EclipseTrack path={track()} />
 			<circle
 				aria-hidden="true"
 				class={styles.moon}

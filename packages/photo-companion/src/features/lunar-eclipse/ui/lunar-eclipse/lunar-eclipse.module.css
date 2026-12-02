@@ -1,6 +1,4 @@
 .card {
-	--eclipse-grid-color: hsl(220deg 16% 42% / 55%);
-	--eclipse-horizon-color: hsl(32deg 65% 65%);
 	--eclipse-track-color: hsl(195deg 75% 68%);
 
 	container-type: inline-size;
@@ -13,6 +11,7 @@
 }
 
 .graph-container {
+	container-type: inline-size;
 	position: relative;
 	min-width: 0;
 }

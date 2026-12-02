@@ -9,8 +9,8 @@
 }
 
 .content {
-	--azimuth-sun-color: hsl(39deg 94% 61%);
-	--azimuth-moon-color: hsl(207deg 66% 74%);
+	--azimuth-sun-color: var(--celestial-sun-color);
+	--azimuth-moon-color: var(--celestial-moon-color);
 
 	display: grid;
 	place-items: center;

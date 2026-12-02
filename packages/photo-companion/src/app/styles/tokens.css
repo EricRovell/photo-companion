@@ -51,6 +51,11 @@
 	--transition-bg: background-color 0.125s linear;
 
 	/* component tokens */
+	--celestial-sun-color: hsl(39deg 94% 61%);
+	--celestial-moon-color: hsl(207deg 66% 74%);
+	--celestial-surface: rgb(255 255 255 / 1%);
+	--celestial-outline: rgb(255 255 255 / 14%);
+	--celestial-guide-color: rgb(255 255 255 / 6%);
 	--timeline-wire-width: 3px;
 	--timeline-wire-color: var(--color-surface-3);
 	--event-current-color: var(--color-accent);

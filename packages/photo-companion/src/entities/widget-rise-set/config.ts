@@ -13,8 +13,8 @@ export const RISE_SET_WIDGET_CONFIG = {
 		scale: 1.35
 	},
 	colors: {
-		moon: "hsl(207deg 66% 74%)",
-		sun: "hsl(39deg 94% 61%)"
+		moon: "var(--celestial-moon-color)",
+		sun: "var(--celestial-sun-color)"
 	},
 	dial: {
 		angleSpan: 180,
