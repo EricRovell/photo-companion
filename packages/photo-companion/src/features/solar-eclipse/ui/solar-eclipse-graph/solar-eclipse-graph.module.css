@@ -1,42 +1,17 @@
-.track {
-	fill: none;
-	stroke: var(--eclipse-track-color);
-	stroke-dasharray: 4 4;
-	stroke-linecap: round;
-	stroke-width: 1.5px;
-	animation: eclipse-track-enter 0.45s ease-in-out;
-	vector-effect: non-scaling-stroke;
-}
-
-@keyframes eclipse-track-enter {
-	from {
-		opacity: 0;
-	}
-
-	to {
-		opacity: 1;
-	}
-}
-
 .sun {
-	fill: gold;
-	stroke: hsl(45deg 100% 80%);
+	fill: var(--celestial-sun-color);
+	stroke: color-mix(in srgb, var(--celestial-sun-color), white 30%);
 	stroke-width: 1.5px;
-	filter: drop-shadow(0 0 3px hsl(45deg 100% 60%));
-	transition: r 0.45s ease-in-out;
+	filter: drop-shadow(0 0 var(--eclipse-glow-size) var(--celestial-sun-color));
 	vector-effect: non-scaling-stroke;
 }
 
 .moon {
-	fill: hsl(210deg 18% 5%);
+	fill: var(--color-surface-0);
 	opacity: 0;
-	stroke: hsl(210deg 12% 58%);
+	stroke: color-mix(in srgb, var(--celestial-moon-color) 70%, var(--color-surface-0));
 	stroke-width: 1.5px;
-	transition:
-		cx 0.45s ease-in-out,
-		cy 0.45s ease-in-out,
-		r 0.45s ease-in-out,
-		opacity 0.2s ease-in-out;
+	transition: opacity 0.2s ease-in-out;
 	vector-effect: non-scaling-stroke;
 }
 
@@ -45,13 +20,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.track,
-	.sun,
 	.moon {
 		transition: none;
-	}
-
-	.track {
-		animation: none;
 	}
 }

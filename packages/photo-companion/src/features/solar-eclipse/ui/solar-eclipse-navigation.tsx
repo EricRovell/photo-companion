@@ -1,7 +1,7 @@
 import { EclipseNavigation } from "~/entities/eclipse";
 import { useTranslation } from "~/features/translation";
 
-import type { SolarEclipseNavigationProps } from "../model";
+import type { SolarEclipseNavigationProps } from "../types";
 
 export function SolarEclipseNavigation(props: SolarEclipseNavigationProps) {
 	const { t } = useTranslation();

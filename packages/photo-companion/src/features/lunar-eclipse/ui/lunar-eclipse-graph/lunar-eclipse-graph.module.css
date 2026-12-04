@@ -1,7 +1,3 @@
-.graph {
-	background: hsl(220deg 24% 6%);
-}
-
 .penumbra-inner {
 	stop-color: hsl(8deg 34% 12% / 72%);
 }
@@ -32,44 +28,13 @@
 }
 
 .moon {
-	fill: lightblue;
-	filter: drop-shadow(0 0 3px hsl(195deg 70% 85% / 50%));
+	fill: var(--celestial-moon-color);
+	filter: drop-shadow(0 0 var(--eclipse-glow-size) color-mix(in srgb, var(--celestial-moon-color) 50%, transparent));
 }
 
 .moon-outline {
 	fill: none;
-	stroke: hsl(195deg 35% 85%);
+	stroke: color-mix(in srgb, var(--celestial-moon-color), white 30%);
 	stroke-width: 1.5px;
-	transition: cx 0.45s ease-in-out, cy 0.45s ease-in-out, r 0.45s ease-in-out;
 	vector-effect: non-scaling-stroke;
-}
-
-.track {
-	fill: none;
-	stroke: var(--eclipse-track-color);
-	stroke-dasharray: 4 4;
-	stroke-linecap: round;
-	stroke-width: 1.5px;
-	animation: eclipse-track-enter 0.45s ease-in-out;
-	vector-effect: non-scaling-stroke;
-}
-
-@keyframes eclipse-track-enter {
-	from {
-		opacity: 0;
-	}
-
-	to {
-		opacity: 1;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.moon-outline {
-		transition: none;
-	}
-
-	.track {
-		animation: none;
-	}
 }

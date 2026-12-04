@@ -7,7 +7,7 @@ import { Text } from "~/shared/ui";
 
 import { SolarEclipseContact } from "../solar-eclipse-contact/solar-eclipse-contact";
 
-import type { SolarEclipseDetailsProps } from "../../model";
+import type { SolarEclipseDetailsProps } from "../../types";
 
 import styles from "./solar-eclipse-details.module.css";
 

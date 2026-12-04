@@ -7,13 +7,13 @@
 }
 
 .horizon {
-	fill: rgb(255 255 255 / 1%);
-	stroke: rgb(255 255 255 / 14%);
+	fill: var(--celestial-surface);
+	stroke: var(--celestial-outline);
 	stroke-width: 1.5;
 }
 
 .guides {
-	stroke: rgb(255 255 255 / 6%);
+	stroke: var(--celestial-guide-color);
 	stroke-width: 1;
 }
 

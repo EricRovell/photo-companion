@@ -22,12 +22,7 @@ export function LunarEclipse() {
 
 			<div class={styles.body}>
 				<div class={styles["graph-container"]}>
-					<LunarEclipseGraph
-						event={eclipse.event()}
-						latitude={eclipse.latitude()}
-						longitude={eclipse.longitude()}
-						state={eclipse.state()}
-					/>
+					<LunarEclipseGraph graph={eclipse.graph()} />
 					<EclipseNavigation
 						ariaLabel={t().LUNAR_ECLIPSE.TITLE}
 						nextLabel={t().LUNAR_ECLIPSE.NEXT}

@@ -32,22 +32,22 @@ const STATE: LunarEclipseState = {
 	umbralMagnitude: 0.25
 };
 
+const GRAPH = {
+	moon: {
+		radius: STATE.moon.angularRadius,
+		x: STATE.moon.offset.azimuth,
+		y: -STATE.moon.offset.altitude
+	},
+	state: STATE,
+	track: null
+};
+
 describe("LunarEclipseGraph", () => {
 	it("uses unique gradient and Moon clip identifiers for every graph", () => {
 		const view = render(() => (
 			<>
-				<LunarEclipseGraph
-					event={null}
-					latitude={0}
-					longitude={0}
-					state={STATE}
-				/>
-				<LunarEclipseGraph
-					event={null}
-					latitude={0}
-					longitude={0}
-					state={STATE}
-				/>
+				<LunarEclipseGraph graph={GRAPH} />
+				<LunarEclipseGraph graph={GRAPH} />
 			</>
 		));
 		const gradientIds = [ ...view.container.querySelectorAll("radialGradient") ]

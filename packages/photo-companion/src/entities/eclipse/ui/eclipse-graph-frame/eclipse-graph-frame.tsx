@@ -2,6 +2,8 @@ import { createMemo, createUniqueId, For, Show } from "solid-js";
 
 import type { JSX } from "@solidjs/web";
 
+import type { EclipseGraphPoint } from "../../types";
+
 import styles from "./eclipse-graph-frame.module.css";
 
 interface EclipseGraphFrameProps {
@@ -9,9 +11,9 @@ interface EclipseGraphFrameProps {
 	azimuthTicks: readonly number[];
 	centerAltitude: number;
 	children: JSX.Element;
-	class?: string;
 	description: string;
 	horizonLabel: string;
+	majorTickInterval: number;
 	title: string;
 	viewAltitudeRadius: number;
 	viewAzimuthRadius: number;
@@ -30,24 +32,24 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 
 	const horizonVisible = createMemo(() => Math.abs(props.centerAltitude) <= props.viewAltitudeRadius);
 	const horizonTranslation = createMemo(() => 50 * props.centerAltitude / props.viewAltitudeRadius);
+	const labelInset = () => props.viewAltitudeRadius * 0.08;
+	const horizonLabelY = () => Math.max(-labelInset(), -props.viewAltitudeRadius + 4 * labelInset() - props.centerAltitude);
+	const isMajorTick = (tick: number) => tick % props.majorTickInterval === 0;
 
 	return (
 		<svg
 			aria-labelledby={`${titleId} ${descriptionId}`}
-			class={[ styles.graph, props.class ]}
+			class={styles.graph}
 			role="img"
+			style={{
+				"--eclipse-glow-size": `${props.viewAltitudeRadius * 0.06}px`,
+				"--eclipse-label-size": `${props.viewAltitudeRadius * 0.09}px`
+			}}
 			viewBox={viewBox()}
 		>
 			<title id={titleId}>{props.title}</title>
 			<desc id={descriptionId}>{props.description}</desc>
 
-			<rect
-				class={styles.background}
-				height={2 * props.viewAltitudeRadius}
-				width={2 * props.viewAzimuthRadius}
-				x={-props.viewAzimuthRadius}
-				y={-props.viewAltitudeRadius}
-			/>
 			<g aria-hidden="true" class={styles.grid}>
 				<line
 					x1={-props.viewAzimuthRadius}
@@ -65,6 +67,7 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 					{tick => (
 						<line
 							class={styles.tick}
+							data-major={isMajorTick(tick) ? "" : undefined}
 							x1={tick}
 							x2={tick}
 							y1={-props.viewAltitudeRadius}
@@ -76,6 +79,7 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 					{tick => (
 						<line
 							class={styles.tick}
+							data-major={isMajorTick(tick) ? "" : undefined}
 							x1={-props.viewAzimuthRadius}
 							x2={props.viewAzimuthRadius}
 							y1={tick}
@@ -83,14 +87,6 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 						/>
 					)}
 				</For>
-				<text
-					text-anchor="end"
-					x={props.viewAzimuthRadius - 0.06}
-					y="-0.04"
-				>
-					+Az
-				</text>
-				<text x="0.04" y={-props.viewAltitudeRadius + 0.09}>+Alt</text>
 			</g>
 
 			<Show when={horizonVisible()}>
@@ -107,8 +103,9 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 						y2="0"
 					/>
 					<text
-						x={-props.viewAzimuthRadius + 0.06}
-						y={props.centerAltitude < -0.85 * props.viewAltitudeRadius ? 0.1 : -0.04}
+						text-anchor="end"
+						x={0.8 * props.viewAzimuthRadius}
+						y={horizonLabelY()}
 					>
 						{props.horizonLabel}
 					</text>
@@ -116,6 +113,40 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 			</Show>
 
 			{props.children}
+
+			<g aria-hidden="true" class={styles["axis-labels"]}>
+				<text
+					text-anchor="end"
+					x={props.viewAzimuthRadius - labelInset()}
+					y={-labelInset()}
+				>
+					+Az
+				</text>
+				<text
+					x={labelInset()}
+					y={-props.viewAltitudeRadius + 2 * labelInset()}
+				>
+					+Alt
+				</text>
+			</g>
 		</svg>
+	);
+}
+
+export function EclipseTrack(props: { points: null | readonly EclipseGraphPoint[] }) {
+	const points = createMemo(() => props.points);
+	const pathData = createMemo(() => points()?.map((point, index) =>
+		`${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+	).join(" "));
+
+	return (
+		<Show when={pathData()}>
+			{path => <path
+				aria-hidden="true"
+				class={styles.track}
+				d={path()}
+				data-eclipse-track
+			/>}
+		</Show>
 	);
 }

@@ -1,11 +1,9 @@
-import { createMemo, createUniqueId, Show } from "solid-js";
-import { isNullable } from "utils/validators";
+import { createUniqueId } from "solid-js";
 
-import { EclipseGraphFrame } from "~/entities/eclipse";
+import { EclipseGraphFrame, EclipseTrack } from "~/entities/eclipse";
 import { useTranslation } from "~/features/translation";
 
 import { GRAPH_CONFIG } from "../../config";
-import { getLunarEclipseGraphPoint, getLunarEclipseTrack } from "../../lib";
 
 import type { LunarEclipseGraphProps } from "../../types";
 
@@ -16,20 +14,17 @@ export function LunarEclipseGraph(props: LunarEclipseGraphProps) {
 
 	const gradientId = createUniqueId();
 	const moonClipId = createUniqueId();
-	const moonPoint = createMemo(() => getLunarEclipseGraphPoint(props.state));
-
-	const track = createMemo(() => isNullable(props.event)
-		? null
-		: getLunarEclipseTrack(props.event, props.latitude, props.longitude));
+	const moon = () => props.graph.moon;
+	const shadow = () => props.graph.state.shadow;
 
 	return (
 		<EclipseGraphFrame
 			altitudeTicks={GRAPH_CONFIG.altitudeTicks}
 			azimuthTicks={GRAPH_CONFIG.azimuthTicks}
-			centerAltitude={props.state.shadow.altitude}
-			class={styles.graph}
+			centerAltitude={shadow().altitude}
 			description={t().LUNAR_ECLIPSE.GRAPH_DESCRIPTION}
 			horizonLabel={t().ECLIPSE.HORIZON}
+			majorTickInterval={GRAPH_CONFIG.majorTickInterval}
 			title={t().LUNAR_ECLIPSE.GRAPH_TITLE}
 			viewAltitudeRadius={GRAPH_CONFIG.viewAltitudeRadius}
 			viewAzimuthRadius={GRAPH_CONFIG.viewAzimuthRadius}
@@ -42,9 +37,9 @@ export function LunarEclipseGraph(props: LunarEclipseGraphProps) {
 				</radialGradient>
 				<clipPath id={moonClipId}>
 					<circle
-						cx={moonPoint().x}
-						cy={moonPoint().y}
-						r={props.state.moon.angularRadius}
+						cx={moon().x}
+						cy={moon().y}
+						r={moon().radius}
 					/>
 				</clipPath>
 			</defs>
@@ -53,44 +48,38 @@ export function LunarEclipseGraph(props: LunarEclipseGraphProps) {
 				aria-hidden="true"
 				class={styles.penumbra}
 				fill={`url(#${gradientId})`}
-				r={props.state.shadow.penumbraAngularRadius}
+				r={shadow().penumbraAngularRadius}
 			/>
 			<circle
 				aria-hidden="true"
 				class={styles.umbra}
-				r={props.state.shadow.umbraAngularRadius}
+				r={shadow().umbraAngularRadius}
 			/>
-			<Show keyed when={track()}>
-				{path => <path
-					aria-hidden="true"
-					class={styles.track}
-					d={path}
-					data-eclipse-track
-				/>}
-			</Show>
+			<EclipseTrack points={props.graph.track} />
 			<circle
 				aria-hidden="true"
 				class={styles.moon}
-				cx={moonPoint().x}
-				cy={moonPoint().y}
-				r={props.state.moon.angularRadius}
+				cx={moon().x}
+				cy={moon().y}
+				data-eclipse-moon
+				r={moon().radius}
 			/>
 			<g aria-hidden="true" clip-path={`url(#${moonClipId})`}>
 				<circle
 					fill={`url(#${gradientId})`}
-					r={props.state.shadow.penumbraAngularRadius}
+					r={shadow().penumbraAngularRadius}
 				/>
 				<circle
 					class={styles["umbra-coverage"]}
-					r={props.state.shadow.umbraAngularRadius}
+					r={shadow().umbraAngularRadius}
 				/>
 			</g>
 			<circle
 				aria-hidden="true"
 				class={styles["moon-outline"]}
-				cx={moonPoint().x}
-				cy={moonPoint().y}
-				r={props.state.moon.angularRadius}
+				cx={moon().x}
+				cy={moon().y}
+				r={moon().radius}
 			/>
 		</EclipseGraphFrame>
 	);

@@ -7,39 +7,41 @@ import {
 import { createMemo } from "solid-js";
 import { isNullable } from "utils/validators";
 
+import { createEclipseState, createNearbyEclipse } from "~/entities/eclipse";
 import { useDatetime } from "~/features/datetime-query";
 import { useSettings } from "~/features/settings";
 
 import { ECLIPSE_CONTEXT_MARGIN } from "../config";
 
-import type { SolarEclipseDirection } from "./types";
+import type { SolarEclipseDirection } from "../types";
 
 export function useSolarEclipse() {
-	const { getDatetime, setDatetimeQuery } = useDatetime();
+	const { getTimestamp, setDatetimeQuery } = useDatetime();
 	const { settings } = useSettings();
 
-	const latitude = () => settings.latitude;
-	const longitude = () => settings.longitude;
+	const observer = createMemo(() => ({
+		latitude: settings.latitude,
+		longitude: settings.longitude
+	}));
 
-	const observer = () => ({
-		latitude: latitude(),
-		longitude: longitude()
+	const event = createNearbyEclipse({
+		findEvent: getNearbyLocalSolarEclipse,
+		getContactTimes: event => [ event.partialBegin.time, event.partialEnd.time ],
+		instant: getTimestamp,
+		margin: ECLIPSE_CONTEXT_MARGIN,
+		observer
 	});
 
-	const state = createMemo(() => getSolarEclipseState({
-		instant: getDatetime(),
-		observer: observer()
-	}));
-
-	const event = createMemo(() => getNearbyLocalSolarEclipse({
-		instant: getDatetime(),
-		margin: ECLIPSE_CONTEXT_MARGIN,
-		observer: observer()
-	}));
+	const { graph, state } = createEclipseState({
+		event,
+		getState: getSolarEclipseState,
+		instant: getTimestamp,
+		observer
+	});
 
 	const navigate = (direction: SolarEclipseDirection) => {
 		const input = {
-			instant: getDatetime(),
+			instant: getTimestamp(),
 			observer: observer(),
 			visibleOnly: true
 		};
@@ -55,8 +57,7 @@ export function useSolarEclipse() {
 
 	return {
 		event,
-		latitude,
-		longitude,
+		graph,
 		navigate,
 		state
 	};
