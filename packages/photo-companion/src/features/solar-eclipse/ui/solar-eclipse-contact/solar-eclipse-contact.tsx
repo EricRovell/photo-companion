@@ -6,7 +6,7 @@ import { Text } from "~/shared/ui";
 
 import { getSolarEclipseContactLinkTime } from "../../lib";
 
-import type { SolarEclipseContactProps } from "../../model";
+import type { SolarEclipseContactProps } from "../../types";
 
 export function SolarEclipseContact(props: SolarEclipseContactProps) {
 	const { format, t } = useTranslation();

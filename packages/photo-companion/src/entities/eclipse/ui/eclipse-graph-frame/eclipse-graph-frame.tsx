@@ -2,6 +2,8 @@ import { createMemo, createUniqueId, For, Show } from "solid-js";
 
 import type { JSX } from "@solidjs/web";
 
+import type { EclipseGraphPoint } from "../../types";
+
 import styles from "./eclipse-graph-frame.module.css";
 
 interface EclipseGraphFrameProps {
@@ -131,13 +133,18 @@ export function EclipseGraphFrame(props: EclipseGraphFrameProps) {
 	);
 }
 
-export function EclipseTrack(props: { path: null | string }) {
+export function EclipseTrack(props: { points: null | readonly EclipseGraphPoint[] }) {
+	const points = createMemo(() => props.points);
+	const pathData = createMemo(() => points()?.map((point, index) =>
+		`${index === 0 ? "M" : "L"} ${point.x} ${point.y}`
+	).join(" "));
+
 	return (
-		<Show keyed when={props.path}>
+		<Show when={pathData()}>
 			{path => <path
 				aria-hidden="true"
 				class={styles.track}
-				d={path}
+				d={path()}
 				data-eclipse-track
 			/>}
 		</Show>

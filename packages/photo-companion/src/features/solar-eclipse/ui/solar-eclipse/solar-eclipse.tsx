@@ -22,12 +22,7 @@ export function SolarEclipse() {
 
 			<div class={styles.body}>
 				<div class={styles["graph-container"]}>
-					<SolarEclipseGraph
-						event={eclipse.event()}
-						latitude={eclipse.latitude()}
-						longitude={eclipse.longitude()}
-						state={eclipse.state()}
-					/>
+					<SolarEclipseGraph graph={eclipse.graph()} />
 					<SolarEclipseNavigation
 						onNext={() => eclipse.navigate("next")}
 						onPrevious={() => eclipse.navigate("previous")}

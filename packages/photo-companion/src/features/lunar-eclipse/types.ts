@@ -4,12 +4,7 @@ import type {
 	LunarEclipseState
 } from "moon-sun-calc";
 
-import type { EclipseContactPosition } from "~/entities/eclipse";
-
-export interface EclipseGraphPoint {
-	x: number;
-	y: number;
-}
+import type { EclipseContactPosition, EclipseGraphState } from "~/entities/eclipse";
 
 export interface LunarEclipseContactProps {
 	code?: string;
@@ -24,10 +19,7 @@ export interface LunarEclipseDetailsProps {
 }
 
 export interface LunarEclipseGraphProps {
-	event: LocalLunarEclipse | null;
-	latitude: number;
-	longitude: number;
-	state: LunarEclipseState;
+	graph: EclipseGraphState<LunarEclipseState>;
 }
 
 export type LunarEclipseDirection = "next" | "previous";

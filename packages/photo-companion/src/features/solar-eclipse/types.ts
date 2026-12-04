@@ -4,10 +4,7 @@ import type {
 	SolarEclipseState
 } from "moon-sun-calc";
 
-export interface EclipseGraphPoint {
-	x: number;
-	y: number;
-}
+import type { EclipseGraphState } from "~/entities/eclipse";
 
 export interface SolarEclipseContactProps {
 	contact: SolarEclipseContact;
@@ -21,10 +18,7 @@ export interface SolarEclipseDetailsProps {
 }
 
 export interface SolarEclipseGraphProps {
-	event: LocalSolarEclipse | null;
-	latitude: number;
-	longitude: number;
-	state: SolarEclipseState;
+	graph: EclipseGraphState<SolarEclipseState>;
 }
 
 export interface SolarEclipseNavigationProps {

@@ -3,7 +3,6 @@
 	stroke: color-mix(in srgb, var(--celestial-sun-color), white 30%);
 	stroke-width: 1.5px;
 	filter: drop-shadow(0 0 var(--eclipse-glow-size) var(--celestial-sun-color));
-	transition: r 0.45s ease-in-out;
 	vector-effect: non-scaling-stroke;
 }
 
@@ -12,11 +11,7 @@
 	opacity: 0;
 	stroke: color-mix(in srgb, var(--celestial-moon-color) 70%, var(--color-surface-0));
 	stroke-width: 1.5px;
-	transition:
-		cx 0.45s ease-in-out,
-		cy 0.45s ease-in-out,
-		r 0.45s ease-in-out,
-		opacity 0.2s ease-in-out;
+	transition: opacity 0.2s ease-in-out;
 	vector-effect: non-scaling-stroke;
 }
 
@@ -25,7 +20,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.sun,
 	.moon {
 		transition: none;
 	}

@@ -36,12 +36,5 @@
 	fill: none;
 	stroke: color-mix(in srgb, var(--celestial-moon-color), white 30%);
 	stroke-width: 1.5px;
-	transition: cx 0.45s ease-in-out, cy 0.45s ease-in-out, r 0.45s ease-in-out;
 	vector-effect: non-scaling-stroke;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.moon-outline {
-		transition: none;
-	}
 }

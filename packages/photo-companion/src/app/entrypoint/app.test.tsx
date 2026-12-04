@@ -1,11 +1,17 @@
 import { cleanup, fireEvent, render, waitFor, within } from "@solidjs/testing-library";
+import { getLunarEclipseState, getSolarEclipseState } from "moon-sun-calc";
 import { flush } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, assert, expect, test, vi } from "vitest";
 
 import { SETTINGS_DEFAULT } from "~/features/settings";
 import { ROUTES } from "~/shared/consts";
 
 import { App } from "./app";
+
+const DALLAS = {
+	latitude: 32.7767,
+	longitude: -96.797
+};
 
 afterEach(() => {
 	cleanup();
@@ -21,7 +27,8 @@ afterEach(() => {
 function renderApp(
 	pathname: string = ROUTES.ROOT,
 	settings: Partial<typeof SETTINGS_DEFAULT> = {},
-	query: Record<string, string> = {}
+	query: Record<string, string> = {},
+	{ reducedMotion = true } = {}
 ) {
 	localStorage.setItem("settings", "4");
 	localStorage.setItem("settings:4", JSON.stringify({
@@ -37,7 +44,9 @@ function renderApp(
 	history.replaceState(null, "", `${pathname}?${search}`);
 
 	vi.spyOn(window, "scrollTo").mockReturnValue(undefined);
-	vi.stubGlobal("matchMedia", vi.fn(() => Object.assign(new EventTarget(), { matches: true })));
+	vi.stubGlobal("matchMedia", vi.fn((query: string) => Object.assign(new EventTarget(), {
+		matches: query !== "(prefers-reduced-motion: reduce)" || reducedMotion
+	})));
 
 	Object.defineProperty(HTMLDialogElement.prototype, "close", {
 		configurable: true,
@@ -56,6 +65,28 @@ function renderApp(
 		errors,
 		warnings,
 		...render(() => <App />)
+	};
+}
+
+function mockAnimationFrames() {
+	const frames = new Map<number, FrameRequestCallback>();
+	const now = vi.spyOn(performance, "now").mockReturnValue(0);
+	let frameId = 0;
+
+	vi.spyOn(window, "requestAnimationFrame").mockImplementation(callback => {
+		frames.set(++frameId, callback);
+
+		return frameId;
+	});
+	vi.spyOn(window, "cancelAnimationFrame").mockImplementation(id => {
+		frames.delete(id);
+	});
+
+	return (time: number) => {
+		now.mockReturnValue(time);
+		const pendingFrames = Array.from(frames.values());
+		frames.clear();
+		flush(() => pendingFrames.forEach(callback => callback(time)));
 	};
 }
 
@@ -80,6 +111,190 @@ test("redirects home and navigates to the Sun and Moon pages", async () => {
 
 	expect(view.errors).not.toHaveBeenCalled();
 	expect(view.warnings).not.toHaveBeenCalled();
+});
+
+test.each([
+	{
+		datetime: "2024-04-08T17:00:00",
+		getState: getSolarEclipseState,
+		metric: "Current obscuration",
+		outsideWindow: "2024-04-08T04:00:00",
+		pathname: ROUTES.SUN
+	},
+	{
+		datetime: "2025-03-14T03:00:00",
+		getState: getLunarEclipseState,
+		metric: "Current phase",
+		outsideWindow: "2025-03-14T23:00:00",
+		pathname: ROUTES.MOON
+	}
+])("moves the Moon along the existing eclipse track on $pathname", async ({
+	datetime,
+	getState,
+	metric,
+	outsideWindow,
+	pathname
+}) => {
+	const advanceFrame = mockAnimationFrames();
+	const view = renderApp(pathname, {
+		city: "OTHER",
+		...DALLAS
+	}, { datetime }, { reducedMotion: false });
+	const timeline = await view.findByRole("list", { name: "Eclipse timeline" });
+	const getTrack = () => view.container.querySelector("[data-eclipse-track]");
+	const track = getTrack();
+	const moon = view.container.querySelector("[data-eclipse-moon]");
+	const peak = timeline.querySelector<HTMLAnchorElement>("[data-peak] a");
+	const metricValue = () => view.getByText(metric).nextElementSibling?.textContent;
+	const initialMetricValue = metricValue();
+
+	assert.isNotNull(moon);
+	assert.isNotNull(peak);
+	assert.isNotNull(track);
+	const initialPath = track.getAttribute("d");
+	const peakSearch = peak.search;
+	const query = new URLSearchParams(peakSearch);
+	const initialTime = Date.parse(datetime);
+	const peakTime = Date.parse(query.get("datetime") ?? "");
+	const getMoonPoint = () => [ Number(moon.getAttribute("cx")), Number(moon.getAttribute("cy")) ];
+	const getPointAt = (instant: number, location = DALLAS) => {
+		const { altitude, azimuth } = getState({
+			instant,
+			observer: location
+		}).moon.offset;
+
+		return [ azimuth, -altitude ];
+	};
+
+	expect(peakSearch).not.toBe(location.search);
+	expect(getMoonPoint()).toStrictEqual(getPointAt(initialTime));
+
+	fireEvent.click(peak);
+
+	await waitFor(() => expect(location.search).toBe(peakSearch));
+	expect(metricValue()).not.toBe(initialMetricValue);
+	expect(track).toBeInTheDocument();
+	expect(getMoonPoint()).toStrictEqual(getPointAt(initialTime));
+
+	advanceFrame(225);
+	expect(getMoonPoint()).toStrictEqual(getPointAt((initialTime + peakTime) / 2));
+	expect(track).toHaveAttribute("d", initialPath);
+
+	advanceFrame(450);
+	expect(getMoonPoint()).toStrictEqual(getPointAt(peakTime));
+	expect(track).toBeInTheDocument();
+	expect(track).toHaveAttribute("d", initialPath);
+
+	const updateQuery = () => {
+		history.replaceState(history.state, "", `${pathname}?${query}`);
+		fireEvent.popState(window);
+	};
+
+	const newLocation = {
+		latitude: 40.7128,
+		longitude: -74.006
+	};
+
+	query.set("latitude", newLocation.latitude.toString());
+	query.set("longitude", newLocation.longitude.toString());
+	updateQuery();
+	await waitFor(() => expect(JSON.parse(localStorage.getItem("settings:4") ?? "null")).toMatchObject(newLocation));
+	expect(getMoonPoint()).toStrictEqual(getPointAt(peakTime));
+	advanceFrame(900);
+	expect(getMoonPoint()).toStrictEqual(getPointAt(peakTime, newLocation));
+	expect(track).toBeInTheDocument();
+	expect(track).not.toHaveAttribute("d", initialPath);
+
+	query.set("datetime", outsideWindow);
+	updateQuery();
+	await waitFor(() => expect(getTrack()).not.toBeInTheDocument());
+	expect(getMoonPoint()).toStrictEqual(getPointAt(Date.parse(outsideWindow), newLocation));
+});
+
+test.each([
+	{
+		datetime: "2024-04-08T18:50:00",
+		getState: getSolarEclipseState,
+		pathname: ROUTES.SUN
+	},
+	{
+		datetime: "2025-03-14T07:10:00",
+		getState: getLunarEclipseState,
+		pathname: ROUTES.MOON
+	}
+])("moves the Moon as the track morphs to the next eclipse on $pathname", async ({ datetime, getState, pathname }) => {
+	const advanceFrame = mockAnimationFrames();
+	const view = renderApp(pathname, {
+		city: "OTHER",
+		...DALLAS
+	}, { datetime }, { reducedMotion: false });
+	await view.findByRole("list", { name: "Eclipse timeline" });
+	const track = view.container.querySelector("[data-eclipse-track]");
+	const moon = view.container.querySelector("[data-eclipse-moon]");
+	assert.isNotNull(track);
+	assert.isNotNull(moon);
+
+	const getFirstX = () => Number(track.getAttribute("d")?.split(" ")[1]);
+	const getMoon = () => ({
+		radius: Number(moon.getAttribute("r")),
+		x: Number(moon.getAttribute("cx")),
+		y: Number(moon.getAttribute("cy"))
+	});
+	const initialMoon = getMoon();
+	const initialX = getFirstX();
+	const initialSearch = location.search;
+	const next = view.getByRole("button", { name: /^Next (visible )?eclipse$/ });
+	fireEvent.click(next);
+
+	await waitFor(() => expect(location.search).not.toBe(initialSearch));
+	const nextSearch = location.search;
+	expect(track).toBeInTheDocument();
+	expect(getFirstX()).toBe(initialX);
+	expect(getMoon()).toStrictEqual(initialMoon);
+
+	advanceFrame(225);
+	const midwayMoon = getMoon();
+	const midwayX = getFirstX();
+	const segments = (track.getAttribute("d") ?? "").split(" L ");
+	const peakIndex = Math.floor(segments.length / 2);
+	const [ x, y ] = segments[peakIndex].split(" ").map(Number);
+	const [ nextX, nextY ] = segments[peakIndex + 1].split(" ").map(Number);
+	const dx = nextX - x;
+	const dy = nextY - y;
+	const distanceToTrack = Math.abs(dx * (midwayMoon.y - y) - dy * (midwayMoon.x - x)) / Math.hypot(dx, dy);
+
+	advanceFrame(450);
+	const finalMoon = getMoon();
+	const finalX = getFirstX();
+	const targetMoon = getState({
+		instant: Date.parse(new URLSearchParams(location.search).get("datetime") ?? ""),
+		observer: DALLAS
+	}).moon;
+	expect(track).toBeInTheDocument();
+	expect(midwayX).not.toBe(initialX);
+	expect(midwayX).not.toBe(finalX);
+	expect(midwayX).toBeCloseTo((initialX + finalX) / 2);
+	expect(distanceToTrack).toBeLessThan(0.005);
+	expect([ midwayMoon.x, midwayMoon.y ]).not.toStrictEqual([ initialMoon.x, initialMoon.y ]);
+	expect([ midwayMoon.x, midwayMoon.y ]).not.toStrictEqual([ finalMoon.x, finalMoon.y ]);
+	expect(midwayMoon.radius).toBeCloseTo((initialMoon.radius + finalMoon.radius) / 2);
+	expect(finalMoon).toStrictEqual({
+		radius: targetMoon.angularRadius,
+		x: targetMoon.offset.azimuth,
+		y: -targetMoon.offset.altitude
+	});
+
+	fireEvent.click(view.getByRole("button", { name: /^Previous (visible )?eclipse$/ }));
+	await waitFor(() => expect(location.search).not.toBe(nextSearch));
+	advanceFrame(675);
+	const reversingMoon = getMoon();
+	const reversingX = getFirstX();
+	const previousSearch = location.search;
+
+	fireEvent.click(next);
+	await waitFor(() => expect(location.search).not.toBe(previousSearch));
+	expect(getMoon()).toStrictEqual(reversingMoon);
+	expect(getFirstX()).toBe(reversingX);
 });
 
 test("tracks scroll direction when the CSS query is unavailable", async () => {
