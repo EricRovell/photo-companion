@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.57.0
+
+- Solar and lunar eclipse widgets have aligned design with other widgets.
+- Solar and lunar widgets support better transitions.
+
 ## 2.56.0
 
 - Hide mobile navigation & date time picker on scroll.
