@@ -8,8 +8,7 @@
 		"exactOptionalPropertyTypes": true
 	},
 	"include": [
-		"./src/*.ts",
-		"./test/*.test.ts",
+		"./src",
 		"../../global.d.ts"
 	]
 }

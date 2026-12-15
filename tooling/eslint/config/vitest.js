@@ -2,8 +2,13 @@
 
 import vitest from "@vitest/eslint-plugin";
 
+// These packages use a separate test directory for each module under src/.
+const MODULE_TEST_DIRECTORIES = {
+	"photo-companion": "tests"
+};
+
 /** @satisfies {import("eslint/config").Config} */
-const config = {
+const tests = {
 	files: [ "**/*.{test,spec}.{js,jsx,ts,tsx}" ],
 	...vitest.configs.recommended,
 	name: "vitest/tests",
@@ -41,4 +46,31 @@ const config = {
 	}
 };
 
-export default config;
+/** @satisfies {import("eslint/config").Config} */
+const libraryTests = {
+	name: "vitest/library-tests",
+	files: [ "packages/*/**/*.{test,spec}.{js,jsx,ts,tsx}" ],
+	ignores: Object.keys(MODULE_TEST_DIRECTORIES).map(name => `packages/${name}/**`),
+	rules: {
+		"vitest/consistent-test-filename": [ "error", {
+			pattern: /(?:^|[/\\])packages[/\\][^/\\]+[/\\]src[/\\]tests[/\\][^/\\]+\.test\.[jt]sx?$/.source
+		}]
+	}
+};
+
+/** @type {import("eslint/config").Config[]} */
+const directoryRules = Object.entries(MODULE_TEST_DIRECTORIES).map(([ packageName, directory ]) => {
+	const escapedDirectory = directory.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+	return {
+		name: `vitest/test-directory/${packageName}`,
+		files: [ `packages/${packageName}/src/**/*.{test,spec}.{ts,tsx}` ],
+		rules: {
+			"vitest/consistent-test-filename": [ "error", {
+				pattern: String.raw`[/\\]${escapedDirectory}[/\\][^/\\]+\.test\.tsx?$`
+			}]
+		}
+	};
+});
+
+export default [ tests, libraryTests, ...directoryRules ];

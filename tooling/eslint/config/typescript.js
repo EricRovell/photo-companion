@@ -38,7 +38,8 @@ export const typescriptProjects = [
 	{
 		name: "typescript/tests",
 		files: [
-			"packages/*/test/**/*.{ts,tsx}",
+			"packages/photo-companion/test/**/*.{ts,tsx}",
+			"packages/*/src/tests/**/*.{ts,tsx}",
 			"packages/*/src/**/*.{test,spec}.{ts,tsx}"
 		],
 		languageOptions: { parserOptions: { project: [ "./packages/*/tsconfig.test.json" ] } }

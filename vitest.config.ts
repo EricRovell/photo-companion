@@ -26,7 +26,7 @@ export default defineConfig({
 						"packages/versioned-local-storage/**"
 					],
 					include: [
-						"packages/**/test/**/*.test.ts",
+						"packages/*/src/tests/*.test.{js,jsx,ts,tsx}",
 						"tooling/**/*.test.js"
 					],
 					name: "unit"
@@ -35,7 +35,7 @@ export default defineConfig({
 			{
 				test: {
 					environment: "happy-dom",
-					include: [ "packages/versioned-local-storage/test/**/*.test.ts" ],
+					include: [ "packages/versioned-local-storage/src/tests/*.test.{js,jsx,ts,tsx}" ],
 					name: "versioned-local-storage"
 				}
 			},

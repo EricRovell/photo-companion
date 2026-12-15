@@ -9,9 +9,7 @@
 		"noUncheckedIndexedAccess": true
 	},
 	"include": [
-		"./src/**/*.ts",
-		"./test/*.test.ts",
-		"./test.global.ts",
+		"./src",
 		"../../global.d.ts"
 	]
 }

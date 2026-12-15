@@ -6,5 +6,6 @@
 	"include": [
 		"./src/**/*.ts",
 		"../../global.d.ts"
-	]
+	],
+	"exclude": [ "./src/tests" ]
 }

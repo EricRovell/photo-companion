@@ -17,6 +17,6 @@ export default defineConfig(
 	config.typescriptRules,
 	config.formatting,
 	...config.fsd,
-	config.vitest,
+	...config.vitest,
 	config.jsxFormatting
 );
