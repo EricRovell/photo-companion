@@ -2,8 +2,13 @@
 
 import vitest from "@vitest/eslint-plugin";
 
+// Each listed package requires this parent directory for tests under src/.
+const TEST_DIRECTORIES = {
+	"photo-companion": "tests"
+};
+
 /** @satisfies {import("eslint/config").Config} */
-const config = {
+const tests = {
 	files: [ "**/*.{test,spec}.{js,jsx,ts,tsx}" ],
 	...vitest.configs.recommended,
 	name: "vitest/tests",
@@ -41,4 +46,19 @@ const config = {
 	}
 };
 
-export default config;
+/** @type {import("eslint/config").Config[]} */
+const directoryRules = Object.entries(TEST_DIRECTORIES).map(([ packageName, directory ]) => {
+	const escapedDirectory = directory.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+	return {
+		name: `vitest/test-directory/${packageName}`,
+		files: [ `packages/${packageName}/src/**/*.{test,spec}.{ts,tsx}` ],
+		rules: {
+			"vitest/consistent-test-filename": [ "error", {
+				pattern: String.raw`[/\\]${escapedDirectory}[/\\][^/\\]+\.test\.tsx?$`
+			}]
+		}
+	};
+});
+
+export default [ tests, ...directoryRules ];
