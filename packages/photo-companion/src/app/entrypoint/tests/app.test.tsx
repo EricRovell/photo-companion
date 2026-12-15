@@ -213,7 +213,8 @@ test.each([
 
 test.each([
 	{
-		datetime: "2024-04-08T18:50:00",
+		// Dallas has visible eclipses in January 2028 and January 2029, keeping all three searches under a year.
+		datetime: "2028-01-26T14:06:00",
 		getState: getSolarEclipseState,
 		pathname: ROUTES.SUN
 	},
