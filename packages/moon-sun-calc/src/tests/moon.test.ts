@@ -7,7 +7,7 @@ import {
 	getMoonPosition,
 	getMoonZenithAngle,
 	getNextMoonPhases
-} from "../src";
+} from "..";
 
 const LONDON = {
 	latitude: 51.5,

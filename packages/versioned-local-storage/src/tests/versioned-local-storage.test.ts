@@ -4,7 +4,7 @@
 
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 
-import { Storage } from "../src";
+import { Storage } from "..";
 
 const STORAGE_NAME = "TEST_STORAGE";
 const STORAGE_VERSION = 7;

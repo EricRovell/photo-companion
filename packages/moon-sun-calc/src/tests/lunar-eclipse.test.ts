@@ -7,14 +7,14 @@ import {
 	getLocalLunarEclipse,
 	getLunarEclipseState,
 	getNearbyLocalLunarEclipse
-} from "../src";
+} from "..";
 
 import type {
 	LocalLunarEclipse,
 	LunarEclipsePhase,
 	LunarEclipseType,
 	Observer
-} from "../src";
+} from "..";
 
 const DALLAS = {
 	latitude: 32.7767,

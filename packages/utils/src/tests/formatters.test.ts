@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { hoursMinutesFormatter, listFormatter } from "../src/formatters";
+import { hoursMinutesFormatter, listFormatter } from "../formatters";
 
 describe("Project's core utilities", () => {
 	describe("hoursMinutesFormatter", () => {

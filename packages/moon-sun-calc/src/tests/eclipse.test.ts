@@ -7,14 +7,14 @@ import {
 	getLocalSolarEclipse,
 	getNearbyLocalSolarEclipse,
 	getSolarEclipseState
-} from "../src";
+} from "..";
 
 import type {
 	SolarEclipseInput,
 	SolarEclipsePhase,
 	SolarEclipseSearchInput,
 	SolarEclipseType
-} from "../src";
+} from "..";
 
 const DALLAS = {
 	latitude: 32.7767,

@@ -5,7 +5,7 @@ import {
 	findSunAzimuthCrossings,
 	getSunEvents,
 	getSunPosition
-} from "../src";
+} from "..";
 
 const LONDON = {
 	latitude: 51.5,

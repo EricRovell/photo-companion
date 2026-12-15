@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { refineMinimum, refineRoot } from "../src/shared";
+import { refineMinimum, refineRoot } from "../shared";
 
 describe("Numerical refinement", () => {
 	it("refines a bracketed root to the requested tolerance", () => {

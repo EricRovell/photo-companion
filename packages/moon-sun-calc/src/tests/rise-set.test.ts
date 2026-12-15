@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { findMoonRiseSetIntervals, findSunRiseSetIntervals, getMoonEvents, getSunEvents } from "../src";
-import { searchRiseSetIntervals } from "../src/rise-set/search";
+import { findMoonRiseSetIntervals, findSunRiseSetIntervals, getMoonEvents, getSunEvents } from "..";
+import { searchRiseSetIntervals } from "../rise-set/search";
 
-import type { MoonEvent, RiseSetSearchInput, SunEvent } from "../src";
-import type { RiseSetCrossing, RiseSetInterval } from "../src/rise-set/types";
+import type { MoonEvent, RiseSetSearchInput, SunEvent } from "..";
+import type { RiseSetCrossing, RiseSetInterval } from "../rise-set/types";
 
 const DAY = 86_400_000;
 const start = Date.parse("2026-10-20T00:00:00Z");

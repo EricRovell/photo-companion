@@ -1,7 +1,7 @@
 import { getSunPosition } from "moon-sun-calc";
 import { describe, expect, it } from "vitest";
 
-import { getLightsAltitude, initLightsProvider } from "../src";
+import { getLightsAltitude, initLightsProvider } from "..";
 
 const BERLIN_LOCATION = {
 	latitude: 52.52,

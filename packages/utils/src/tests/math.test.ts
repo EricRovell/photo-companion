@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clamp, round, scale } from "../src/math";
+import { clamp, round, scale } from "../math";
 
 describe("Project's core math utilities", () => {
 	describe("clamp", () => {

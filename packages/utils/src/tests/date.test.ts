@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { calcDuration, countDays, isLeapYear, isSameDay } from "../src/date";
+import { calcDuration, countDays, isLeapYear, isSameDay } from "../date";
 
 describe("date utilities", () => {
 	describe("calcDuration", () => {

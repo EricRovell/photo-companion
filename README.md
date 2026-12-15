@@ -58,7 +58,9 @@ Run `pnpm lint:markdown` to check Markdown or `pnpm lint:markdown:fix` to apply 
 
 ### Writing tests
 
-All tests are located in `*/test` directories inside a workspace.
+Place library tests directly in `packages/<package>/src/tests/`, for example `packages/utils/src/tests/math.test.ts`.
+
+In `photo-companion/src/`, put each test in a `tests/` subdirectory beside the module it covers. For example, the test for `model/file.ts` belongs in `model/tests/file.test.ts`.
 
 The environment should be specified in `vitest.config.ts` file.
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 
-import { initLightsProvider } from "../src";
-import { schedule as data } from "../src/schedule/lights-saint-petersburg";
+import { initLightsProvider } from "..";
+import { schedule as data } from "../schedule/lights-saint-petersburg";
 import { getFullYearDaysList } from "./utils";
 
 const { getScheduleByDate, getStateByDate } = initLightsProvider("SAINT_PETERSBURG");

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import type { ScheduledLightsSchedule } from "types";
 
-import { getLightsNight } from "../src";
+import { getLightsNight } from "..";
 
 function getSchedule(date: Date, uncertaintyMinutes = 0): ScheduledLightsSchedule {
 	const start = new Date(date);

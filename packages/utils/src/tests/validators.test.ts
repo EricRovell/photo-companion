@@ -9,7 +9,7 @@ import {
 	isNonNullable,
 	isNullable,
 	isValidDate
-} from "../src/validators";
+} from "../validators";
 
 describe("validators utilities", () => {
 	describe("isInteger", () => {

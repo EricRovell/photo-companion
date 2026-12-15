@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { getBridgeState, isAllBridgesLiftedDown, isNavigationTime } from "../src";
-import { SUPPORTED_BRIDGES_NAME_SET } from "../src/const";
-import { schedule as data, FIRST_OPENING_MINUTES, LAST_CLOSING_MINUTES } from "../src/schedule";
+import { getBridgeState, isAllBridgesLiftedDown, isNavigationTime } from "..";
+import { SUPPORTED_BRIDGES_NAME_SET } from "../const";
+import { schedule as data, FIRST_OPENING_MINUTES, LAST_CLOSING_MINUTES } from "../schedule";
 
-import type { BridgeName } from "../src/types";
+import type { BridgeName } from "../types";
 
 const BETWEEN_OPENINGS_GAP_MINUTES = 10;
 const OPENING_GAP_MINUTES = 30;

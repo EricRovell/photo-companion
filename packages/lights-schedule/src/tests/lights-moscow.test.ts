@@ -1,8 +1,8 @@
 import { isLeapYear } from "utils/date";
 import { describe, expect, it } from "vitest";
 
-import { initLightsProvider } from "../src";
-import { schedule as data } from "../src/schedule/lights-moscow";
+import { initLightsProvider } from "..";
+import { schedule as data } from "../schedule/lights-moscow";
 import { getFullYearDaysList } from "./utils";
 
 const { getScheduleByDate, getStateByDate } = initLightsProvider("MOSCOW");

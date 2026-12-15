@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { getSeasonEvents } from "../src";
+import { getSeasonEvents } from "..";
 
 const SEASON_CASES = [
 	[ "EQUINOX_MARCH", "2025-03-20T09:01:00Z" ],
